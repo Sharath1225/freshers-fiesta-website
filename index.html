@@ -27,10 +27,54 @@
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 40px 40px;
+            position: relative;
+        }
+
+        /* =========================================
+           TECHNICAL NETWORK & DATA GRID BACKGROUND
+           ========================================= */
+        .bg-scene {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #0B1120 100%);
+        }
+
+        .bg-scene svg {
+            position: absolute;
+            width: 100%; height: 100%;
+        }
+
+        /* Smooth Animations */
+        .drift-slow { animation: drift 25s linear infinite; }
+        .drift-reverse { animation: driftReverse 30s linear infinite; }
+        .pulse-node { animation: pulseNode 3s ease-in-out infinite alternate; }
+        .wave-move { animation: wave 10s linear infinite; }
+        .float-code { animation: floatCode 15s ease-in-out infinite; }
+
+        @keyframes drift {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-50px) translateX(-50px); }
+        }
+        @keyframes driftReverse {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(50px) translateX(50px); }
+        }
+        @keyframes pulseNode {
+            0% { opacity: 0.1; transform: scale(1); }
+            100% { opacity: 0.4; transform: scale(1.5); }
+        }
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes floatCode {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
         }
 
         /* --- TOP NAVIGATION BAR --- */
@@ -43,8 +87,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(11, 17, 32, 0.85);
-            backdrop-filter: blur(10px);
+            background: rgba(11, 17, 32, 0.75);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             z-index: 1000;
         }
@@ -76,9 +120,7 @@
 
         .hero {
             text-align: center;
-            padding: 100px 20px 40px;
-            border-bottom: 1px solid var(--border);
-            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            padding: 130px 20px 40px;
         }
 
         .college-name {
@@ -86,24 +128,54 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--text-muted);
-            margin-bottom: 5px;
+            margin-bottom: 15px;
         }
 
+        /* --- ROTATING LOGO RINGS --- */
         .hero-logo-container {
-            width: 110px;
-            height: 110px;
-            margin: 15px auto; 
-            background-color: #ffffff; 
-            border-radius: 50%;
-            padding: 5px;
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4); 
-            border: 2px solid var(--accent-cyan);
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px; 
+            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .hero-logo-container::before,
+        .hero-logo-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 2px dashed transparent;
+        }
+
+        .hero-logo-container::before {
+            width: 140px; height: 140px;
+            border-top-color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+            animation: spin 8s linear infinite;
+        }
+
+        .hero-logo-container::after {
+            width: 155px; height: 155px;
+            border-left-color: var(--accent-red);
+            border-right-color: var(--accent-red);
+            animation: spin 12s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .hero-logo-container img { 
+            width: 100px; height: 100px; 
+            object-fit: contain; 
+            border-radius: 50%; 
+            background: #fff;
+            padding: 5px;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4); 
+            z-index: 2;
+        }
 
         .dept-name {
             font-family: 'Space Grotesk', sans-serif;
@@ -113,16 +185,22 @@
             font-weight: 700;
         }
 
+        /* --- ANIMATED GRADIENT TITLE --- */
         .event-title {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 4rem;
-            font-weight: 700;
+            font-weight: 800;
             line-height: 1.1;
-            color: #ffffff;
             margin-bottom: 15px;
+            background: linear-gradient(270deg, #ffffff, var(--accent-cyan), #ffffff);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: textShine 4s linear infinite;
         }
 
-        .event-title span { color: var(--accent-cyan); }
+        @keyframes textShine { to { background-position: 200% center; } }
 
         .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
 
@@ -130,7 +208,7 @@
             display: inline-flex;
             flex-wrap: wrap;
             justify-content: center;
-            background: rgba(30, 41, 59, 0.8);
+            background: rgba(30, 41, 59, 0.6);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 15px 30px;
@@ -140,9 +218,18 @@
         }
 
         .meta-item { display: flex; align-items: center; gap: 10px; }
-        .meta-item svg { width: 20px; height: 20px; fill: var(--accent-cyan); }
+        .meta-item svg { 
+            width: 20px; height: 20px; 
+            fill: var(--accent-cyan); 
+            animation: pulseIcon 2s infinite alternate;
+        }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        @keyframes pulseIcon {
+            0% { filter: drop-shadow(0 0 2px var(--accent-cyan)); }
+            100% { filter: drop-shadow(0 0 8px var(--accent-cyan)); }
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 10; }
 
         .section-title {
             font-family: 'Space Grotesk', sans-serif;
@@ -154,11 +241,13 @@
 
         .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem; }
 
+        /* --- 3D SMOOTH EVENT CARDS --- */
         .event-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
             margin-bottom: 50px;
+            perspective: 1000px;
         }
 
         .event-card {
@@ -174,12 +263,14 @@
             cursor: pointer;
             text-decoration: none;
             color: inherit;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(10px);
         }
 
         .event-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-8px) rotateX(4deg) rotateY(-2deg);
             border-color: var(--accent-cyan);
-            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.2);
+            box-shadow: -10px 15px 30px rgba(6, 182, 212, 0.2);
             background: var(--bg-card-hover);
         }
 
@@ -187,11 +278,25 @@
         .event-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .event-card:hover .event-image { transform: scale(1.1); }
 
+        /* Sweeping Light Shine on Image */
+        .event-img-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.7s ease;
+            z-index: 3;
+        }
+        .event-card:hover .event-img-wrapper::after { left: 200%; }
+
         .img-overlay {
             position: absolute;
             bottom: 0; left: 0; width: 100%; height: 60%;
             background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
             pointer-events: none;
+            transition: background 0.3s ease;
         }
         
         .event-card:hover .img-overlay { background: linear-gradient(to top, var(--bg-card-hover) 0%, transparent 100%); }
@@ -215,6 +320,7 @@
             flex-grow: 1;
             position: relative;
             z-index: 2;
+            transform: translateZ(20px);
         }
 
         .event-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; color: #fff; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
@@ -233,39 +339,110 @@
         .badge { padding: 5px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); }
         .badge.team { background: rgba(244, 63, 94, 0.1); color: var(--accent-red); border-color: rgba(244, 63, 94, 0.3); }
 
-        .cta-section { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 40px 20px; text-align: center; margin-bottom: 50px; }
+        .cta-section { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 40px 20px; text-align: center; margin-bottom: 50px; backdrop-filter: blur(10px); }
         .register-btn { display: inline-block; background: var(--accent-cyan); color: var(--bg-main); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); margin-top: 20px; }
-        .register-btn:hover { background: #fff; transform: translateY(-2px); }
+        .register-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,255,255,0.4); }
         
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; scroll-margin-top: 80px; }
-        .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
+        .info-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
         .info-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--accent-cyan); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
         .rules-list { list-style: none; }
         .rules-list li { margin-bottom: 12px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 10px; }
         .rules-list li::before { content: '→'; color: var(--accent-red); font-weight: bold; }
         
-        /* --- UPDATED CONTACT STYLES --- */
         .contact-item { margin-bottom: 20px; }
-        .contact-item .role { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
         .contact-item .name { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
         .contact-item .phone { font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
         .contact-item .phone a { color: var(--accent-cyan); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
         .contact-item .phone a:hover { color: #fff; }
         .contact-item .phone svg { width: 14px; height: 14px; fill: currentColor; }
 
-        footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+        footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; position: relative; z-index: 10;}
 
         @media (max-width: 768px) {
             .event-title { font-size: 2.8rem; }
             .info-grid { grid-template-columns: 1fr; }
             .register-btn { width: 100%; }
             .meta-box { flex-direction: column; gap: 15px; }
-            .hero-logo-container { width: 80px; height: 80px; }
+            .hero-logo-container { width: 100px; height: 100px; }
+            .hero-logo-container::before { width: 120px; height: 120px; }
+            .hero-logo-container::after { width: 135px; height: 135px; }
             .top-navbar { padding: 15px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- =========================================
+         TECHNICAL NETWORK & DATA GRID BACKGROUND
+         ========================================= -->
+    <div class="bg-scene">
+        <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Grid Pattern -->
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.5"/>
+                </pattern>
+                
+                <!-- Glowing Node Filter -->
+                <filter id="glow-node" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+
+                <!-- Wave Gradient -->
+                <linearGradient id="wave-grad-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#06B6D4" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.3" />
+                    <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="wave-grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F43F5E" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#F43F5E" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+
+            <!-- 1. Moving Data Grid -->
+            <g class="drift-slow">
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </g>
+
+            <!-- 2. Neural Network Nodes & Connections -->
+            <g class="drift-reverse" opacity="0.4">
+                <!-- Network Lines -->
+                <path d="M 100 200 L 300 150 L 500 300 L 800 200" fill="none" stroke="#06B6D4" stroke-width="1" opacity="0.3"/>
+                <path d="M 300 150 L 400 500 L 700 600 L 900 400" fill="none" stroke="#06B6D4" stroke-width="1" opacity="0.3"/>
+                <path d="M 500 300 L 700 600 L 800 800" fill="none" stroke="#F43F5E" stroke-width="1" opacity="0.2"/>
+                
+                <!-- Glowing Nodes -->
+                <circle cx="100" cy="200" r="3" fill="#06B6D4" filter="url(#glow-node)" class="pulse-node" />
+                <circle cx="300" cy="150" r="4" fill="#06B6D4" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 1s;" />
+                <circle cx="500" cy="300" r="5" fill="#06B6D4" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 2s;" />
+                <circle cx="800" cy="200" r="3" fill="#F43F5E" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 0.5s;" />
+                <circle cx="400" cy="500" r="4" fill="#F43F5E" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 1.5s;" />
+                <circle cx="700" cy="600" r="3" fill="#06B6D4" filter="url(#glow-node)" class="pulse-node" />
+                <circle cx="900" cy="400" r="4" fill="#06B6D4" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 2.5s;" />
+                <circle cx="800" cy="800" r="5" fill="#F43F5E" filter="url(#glow-node)" class="pulse-node" style="animation-delay: 1.2s;" />
+            </g>
+
+            <!-- 3. Floating Tech Code Symbols -->
+            <g class="float-code" fill="#334155" font-family="monospace" font-size="24" font-weight="bold" opacity="0.3">
+                <text x="15%" y="30%">&lt;/&gt;</text>
+                <text x="80%" y="20%">{ }</text>
+                <text x="70%" y="75%">[ ]</text>
+                <text x="25%" y="85%">( )</text>
+            </g>
+
+            <!-- 4. Digital Soundwaves (Bottom) -->
+            <g class="wave-move" style="width: 200%;">
+                <!-- Cyan Wave -->
+                <path d="M 0 900 Q 150 800, 300 900 T 600 900 T 900 900 T 1200 900 T 1500 900 T 1800 900 T 2100 900" fill="none" stroke="url(#wave-grad-cyan)" stroke-width="3" />
+                <!-- Red Wave -->
+                <path d="M 0 950 Q 150 850, 300 950 T 600 950 T 900 950 T 1200 950 T 1500 950 T 1800 950 T 2100 950" fill="none" stroke="url(#wave-grad-red)" stroke-width="2" />
+            </g>
+        </svg>
+    </div>
 
     <!-- TOP NAVIGATION -->
     <nav class="top-navbar">
@@ -275,9 +452,15 @@
 
     <header class="hero">
         <div class="college-name">The Oxford College of Engineering</div>
-        <div class="hero-logo-container"><img src="logo.png" alt="College Logo"></div>
+        
+        <div class="hero-logo-container">
+            <img src="logo.png" alt="College Logo">
+        </div>
+
         <div class="dept-name">Department of Master of Computer Applications</div>
-        <h1 class="event-title">Freshers' <span>Fiesta</span></h1>
+        
+        <h1 class="event-title">Freshers' Fiesta</h1>
+        
         <p class="tagline">New Faces | New Stories | Same Vibes!</p>
 
         <div class="meta-box">
@@ -394,38 +577,33 @@
                 
                 <!-- Coordinator 1 -->
                 <div class="contact-item">
-                    <div class="role"></div>
                     <div class="name">Likith Rao M</div>
                     <div class="phone">
                         <a href="tel:+917026020991">
-                            <!-- Phone Icon SVG -->
                             <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            +91 98765 43210
+                            +91 70260 20991
                         </a>
                     </div>
                 </div>
 
                 <!-- Coordinator 2 -->
                 <div class="contact-item">
-                    <div class="role"></div>
                     <div class="name">Ajay Kumar</div>
                     <div class="phone">
                         <a href="tel:+919380271645">
-                            <!-- Phone Icon SVG -->
                             <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                             +91 93802 71645
                         </a>
                     </div>
                 </div>
 
+                <!-- Coordinator 3 -->
                 <div class="contact-item">
-                    <div class="role"></div>
                     <div class="name">Sharath</div>
                     <div class="phone">
                         <a href="tel:+917204952179">
-                            <!-- Phone Icon SVG -->
                             <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            +91 7204952179
+                            +91 72049 52179
                         </a>
                     </div>
                 </div>
