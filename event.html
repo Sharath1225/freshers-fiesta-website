@@ -5,39 +5,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Rules | Freshers' Fiesta</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --bg-main: #0B1120;        
-            --bg-card: #1E293B;        
+            --bg-card: rgba(30, 41, 59, 0.85);        
             --text-main: #F8FAFC;      
             --text-muted: #94A3B8;     
             --accent-cyan: #06B6D4;    
             --accent-red: #F43F5E;     
-            --border: #334155;
+            --border: rgba(51, 65, 85, 0.8);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 40px 40px;
+            overflow-x: hidden;
+            position: relative;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
+        /* =========================================
+           ANIMATED SVG BACKGROUND SCENE
+           ========================================= */
+        .bg-scene {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, #111827 0%, #0B1120 100%);
+        }
+
+        .bg-scene svg {
+            position: absolute;
+            width: 200%; height: 200%;
+            top: -50%; left: -50%;
+        }
+
+        .spin-slow { transform-origin: 50% 50%; animation: spin 60s linear infinite; }
+        .spin-reverse { transform-origin: 50% 50%; animation: spin-rev 40s linear infinite; }
+        .float-1 { animation: float 8s ease-in-out infinite; }
+        .float-2 { animation: float 12s ease-in-out infinite reverse; }
+        .float-3 { animation: float 15s ease-in-out infinite; }
+        .pulse-opacity { animation: pulseOp 5s ease-in-out infinite alternate; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-40px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulseOp {
+            0% { opacity: 0.1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* --- TOP NAVIGATION BAR --- */
         .top-nav {
-            background: rgba(30, 41, 59, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(11, 17, 32, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             padding: 15px 30px;
             display: flex;
             align-items: center;
@@ -51,24 +89,16 @@
             color: var(--accent-cyan);
             text-decoration: none;
             font-weight: 600;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Fira Code', monospace;
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: color 0.3s;
+            transition: all 0.3s;
         }
-        .back-btn:hover { color: #fff; }
-
-        .nav-contact-btn {
-            background: transparent;
-            color: var(--accent-cyan);
-            border: 1px solid var(--accent-cyan);
-            padding: 8px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        .back-btn:hover { 
+            color: #fff; 
+            transform: translateX(-5px);
+            text-shadow: 0 0 10px var(--accent-cyan);
         }
 
         .nav-contact-btn:hover {
@@ -77,70 +107,138 @@
             box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
         }
 
+        /* --- MAIN CONTAINER --- */
         .container {
-            max-width: 800px;
-            margin: 40px auto;
+            max-width: 850px;
+            margin: 50px auto;
             padding: 0 20px;
             flex-grow: 1;
             width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-out;
         }
 
-        .event-header { text-align: center; margin-bottom: 30px; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- EVENT HEADER --- */
+        .event-header { text-align: center; margin-bottom: 40px; }
 
         .event-header h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.5rem;
-            color: #fff;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+            font-size: 3rem;
+            font-weight: 800;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-image: linear-gradient(270deg, #ffffff, var(--accent-cyan), #ffffff);
+            background-size: 200% auto;
+            margin-bottom: 15px;
+            animation: textShine 4s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
         }
 
-        .badges { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        @keyframes textShine { to { background-position: 200% center; } }
+
+        .hacker-icon {
+            width: 36px; height: 36px;
+            fill: var(--accent-cyan);
+            filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.5));
+        }
+
+        .badges { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; }
 
         .badge {
-            padding: 5px 15px;
+            padding: 6px 18px;
             border-radius: 20px;
             background: rgba(6, 182, 212, 0.1);
             color: var(--accent-cyan);
             border: 1px solid rgba(6, 182, 212, 0.3);
             font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
         }
 
+        /* --- GLASSMORPHISM RULES BOX --- */
         .rules-box {
             background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 35px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
             position: relative;
+        }
+
+        .rules-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; width: 80%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            border-radius: 2px;
         }
 
         .rules-box h3 {
             color: var(--accent-cyan);
             font-family: 'Space Grotesk', sans-serif;
-            margin: 25px 0 15px 0;
+            margin: 30px 0 15px 0;
             font-size: 1.3rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .rules-box h3:first-child { margin-top: 0; }
         
-        .rules-box p { margin-bottom: 15px; font-size: 1rem; color: var(--text-main); }
-        .rules-box ul { margin-left: 20px; margin-bottom: 20px; }
-        .rules-box li { margin-bottom: 10px; font-size: 0.95rem; color: var(--text-muted); }
-        .rules-box li::marker { color: var(--accent-red); }
-        .rules-box strong { color: #fff; }
+        .rules-box h3::before {
+            content: '>_';
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
 
+        .rules-box h3:first-child { margin-top: 0; }
+        .rules-box p { margin-bottom: 15px; font-size: 1rem; color: var(--text-main); }
+        .rules-box ul { margin-left: 0; margin-bottom: 25px; list-style: none; }
+        
+        .rules-box li { 
+            margin-bottom: 12px; 
+            font-size: 0.95rem; 
+            color: var(--text-muted); 
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .rules-box li::before {
+            content: '▹';
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .rules-box strong { color: #fff; font-weight: 600; }
+
+        /* --- REGISTER SECTION --- */
         .register-section {
             text-align: center;
-            padding: 30px;
+            padding: 40px 30px;
             background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
         }
 
         .register-btn {
@@ -149,57 +247,244 @@
             color: var(--bg-main);
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.1rem;
-            font-weight: 700;
+            font-weight: 800;
             text-decoration: none;
-            padding: 16px 40px;
+            padding: 18px 50px;
             border-radius: 8px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            animation: pulseBtn 2.5s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
         }
 
         .register-btn:hover {
             background: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px) scale(1.02);
+            animation: none;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.4);
         }
 
+        /* =========================================
+           CONTACT MODAL STYLES
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-main);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+            position: relative;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-btn:hover { color: var(--accent-red); }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        .contact-item { margin-bottom: 20px; }
+        .contact-item:last-child { margin-bottom: 0; }
+        .contact-item .name { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .contact-item .phone { font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
+        .contact-item .phone a { color: var(--accent-cyan); text-decoration: none; transition: all 0.3s; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.2); }
+        .contact-item .phone a:hover { color: var(--bg-main); background: var(--accent-cyan); transform: translateX(5px); }
+        .contact-item .phone svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* --- MOBILE OPTIMIZATIONS --- */
         @media (max-width: 768px) {
-            .event-header h1 { font-size: 2rem; }
-            .rules-box { padding: 20px; }
-            .register-btn { width: 100%; }
-            .top-nav { padding: 15px; }
+            .event-header h1 { font-size: 2.2rem; flex-direction: column; gap: 10px;}
+            .hacker-icon { width: 40px; height: 40px; }
+            .rules-box { padding: 25px 20px; }
+            .register-btn { width: 100%; padding: 16px 20px; }
+            .top-nav { padding: 15px 20px; }
+            .bg-scene svg { width: 300%; height: 300%; top: -100%; left: -100%; }
+            .container { margin: 30px auto; }
         }
     </style>
 </head>
 <body>
 
+    <!-- =========================================
+         ANIMATED SVG BACKGROUND SCENE
+         ========================================= -->
+    <div class="bg-scene">
+        <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="8" result="blur" />
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#06B6D4" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+
+            <g class="spin-slow">
+                <circle cx="500" cy="500" r="400" fill="none" stroke="#06B6D4" stroke-width="1" stroke-dasharray="10 20" opacity="0.3" />
+                <circle cx="500" cy="500" r="350" fill="none" stroke="#F43F5E" stroke-width="0.5" stroke-dasharray="5 15" opacity="0.2" />
+            </g>
+            <g class="spin-reverse">
+                <circle cx="500" cy="500" r="250" fill="none" stroke="#06B6D4" stroke-width="2" stroke-dasharray="50 100" opacity="0.4" />
+                <circle cx="500" cy="500" r="150" fill="none" stroke="#F43F5E" stroke-width="1" stroke-dasharray="20 40" opacity="0.3" />
+            </g>
+
+            <g class="float-1">
+                <circle cx="200" cy="300" r="4" fill="#06B6D4" filter="url(#glow-cyan)" />
+                <circle cx="200" cy="300" r="2" fill="#fff" />
+                <line x1="200" y1="300" x2="400" y2="150" stroke="url(#line-grad)" stroke-width="2" />
+            </g>
+
+            <g class="float-2">
+                <circle cx="800" cy="700" r="5" fill="#F43F5E" filter="url(#glow-red)" />
+                <circle cx="800" cy="700" r="2" fill="#fff" />
+                <line x1="800" y1="700" x2="600" y2="850" stroke="url(#line-grad)" stroke-width="2" />
+                <line x1="800" y1="700" x2="900" y2="500" stroke="url(#line-grad)" stroke-width="1" />
+            </g>
+
+            <g class="float-3">
+                <circle cx="750" cy="250" r="3" fill="#06B6D4" filter="url(#glow-cyan)" />
+                <circle cx="750" cy="250" r="1.5" fill="#fff" />
+            </g>
+            
+            <g class="float-1" style="animation-delay: 2s;">
+                <circle cx="300" cy="800" r="3" fill="#F43F5E" filter="url(#glow-red)" />
+                <circle cx="300" cy="800" r="1.5" fill="#fff" />
+                <line x1="300" y1="800" x2="150" y2="650" stroke="url(#line-grad)" stroke-width="2" />
+            </g>
+
+            <g class="pulse-opacity">
+                <polygon points="500,300 673,400 673,600 500,700 327,600 327,400" fill="none" stroke="#06B6D4" stroke-width="2" opacity="0.1" />
+                <polygon points="500,350 650,437 650,562 500,650 350,562 350,437" fill="none" stroke="#06B6D4" stroke-width="1" opacity="0.2" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- TOP NAVIGATION -->
     <nav class="top-nav">
         <a href="index.html" class="back-btn">← Back to Events</a>
-        <a href="index.html#contact-section" class="nav-contact-btn">Contact Us</a>
     </nav>
 
     <div class="container">
         
         <div class="event-header">
-            <h1 id="page-title">Loading...</h1>
+            <h1 id="page-title">
+                <!-- Hacker Mask SVG -->
+                <svg class="hacker-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    <path d="M9 9h2v2H9zm4 0h2v2h-2z" fill="#06B6D4"/>
+                </svg>
+                Loading...
+            </h1>
             <div class="badges" id="event-badges"></div>
         </div>
 
         <div class="rules-box" id="rules-content"></div>
 
         <div class="register-section">
-            <h2 style="font-family: 'Space Grotesk'; margin-bottom: 15px;">Ready for the Challenge?</h2>
+            <h2 style="font-family: 'Space Grotesk'; margin-bottom: 10px; color: #fff; font-size: 1.6rem;">Ready for the Challenge?</h2>
             <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
-                Make sure you have read all the rules. Click below to register for <strong id="reg-event-name">this event</strong>.
+                Make sure you have read all the rules. Click below to register for <strong id="reg-event-name" style="color: var(--accent-cyan);">this event</strong>.
             </p>
             
             <a href="#" id="dynamic-register-btn" target="_blank" class="register-btn">
-                Register for this Event
+                Register Now
             </a>
         </div>
 
     </div>
 
+    <!-- =========================================
+         CONTACT MODAL HTML
+         ========================================= -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeContactModal()">&times;</span>
+            <h2 class="modal-title">Contact Coordinators</h2>
+            
+            <div class="contact-item">
+                <div class="name">Likith Rao M</div>
+                <div class="phone">
+                    <a href="tel:+917026020991">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        +91 70260 20991
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="name">Ajay Kumar</div>
+                <div class="phone">
+                    <a href="tel:+919380271645">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        +91 93802 71645
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="name">Sharath</div>
+                <div class="phone">
+                    <a href="tel:+917204952179">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        +91 72049 52179
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT
+         ========================================= -->
     <script>
         // ⚠️ STEP 1: PASTE YOUR PRE-FILLED GOOGLE FORM LINKS HERE ⚠️
         const formLinks = {
@@ -276,7 +561,6 @@
                     </ul>
                 `
             },
-            // ⚠️ UPDATED FREE FIRE RULES HERE ⚠️
             freefire: {
                 name: "Free Fire",
                 type: "Squad (4 players)",
@@ -422,7 +706,12 @@
                 const eventData = eventDatabase[eventId];
 
                 document.title = eventData.name + " | Rules";
-                document.getElementById('page-title').innerText = eventData.name;
+                
+                // Get the existing icon SVG and append the text
+                const headerTitle = document.getElementById('page-title');
+                const iconHTML = headerTitle.innerHTML; 
+                headerTitle.innerHTML = iconHTML + " " + eventData.name;
+
                 document.getElementById('rules-content').innerHTML = eventData.rules;
                 document.getElementById('event-badges').innerHTML = `<span class="badge">${eventData.type}</span>`;
                 document.getElementById('reg-event-name').innerText = eventData.name;
@@ -439,6 +728,23 @@
                 document.getElementById('rules-content').innerHTML = "<p>Please go back and select a valid event from the home page.</p>";
             }
         };
+
+        // Modal Functions
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside the box
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeContactModal();
+            }
+        }
     </script>
 </body>
 </html>
