@@ -31,6 +31,65 @@
         }
 
         /* =========================================
+           HACKER LOADING SCREEN
+           ========================================= */
+        #loading-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #050810;
+            z-index: 99999;
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .binary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 80%;
+            max-width: 800px;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .binary-grid span {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            animation: blinkBinary 0.8s infinite alternate;
+        }
+
+        .binary-grid span:nth-child(even) {
+            color: var(--accent-red);
+            animation-duration: 0.5s;
+        }
+
+        @keyframes blinkBinary {
+            0% { opacity: 0.1; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 15px currentColor; }
+        }
+
+        .loading-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: pulseText 1s infinite alternate;
+            text-align: center;
+        }
+
+        @keyframes pulseText {
+            from { opacity: 0.5; text-shadow: none; }
+            to { opacity: 1; text-shadow: 0 0 15px var(--accent-cyan); }
+        }
+
+        /* =========================================
            ANIMATED SVG BACKGROUND SCENE
            ========================================= */
         .bg-scene {
@@ -49,14 +108,11 @@
             top: -50%; left: -50%;
         }
 
-        /* Animation Classes */
         .spin-slow { transform-origin: 50% 50%; animation: spin 60s linear infinite; }
         .spin-reverse { transform-origin: 50% 50%; animation: spin-rev 40s linear infinite; }
-        
         .float-1 { animation: float 8s ease-in-out infinite; }
         .float-2 { animation: float 12s ease-in-out infinite reverse; }
         .float-3 { animation: float 15s ease-in-out infinite; }
-        
         .pulse-opacity { animation: pulseOp 5s ease-in-out infinite alternate; }
 
         @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -125,7 +181,6 @@
             margin-bottom: 15px;
         }
 
-        /* --- ROTATING LOGO RINGS --- */
         .hero-logo-container {
             width: 120px;
             height: 120px;
@@ -177,7 +232,6 @@
             font-weight: 700;
         }
 
-        /* --- ANIMATED GRADIENT TITLE --- */
         .event-title {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 4rem;
@@ -233,10 +287,10 @@
 
         .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem; }
 
-        /* --- 3D SMOOTH EVENT CARDS --- */
+        /* --- EVENT CARDS --- */
         .event-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
             margin-bottom: 50px;
             perspective: 1000px;
@@ -269,7 +323,6 @@
         .event-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .event-card:hover .event-image { transform: scale(1.1); }
 
-        /* Sweeping Light Shine on Image */
         .event-img-wrapper::after {
             content: '';
             position: absolute;
@@ -304,7 +357,7 @@
         .event-card:hover .neon-line { width: 100%; }
 
         .event-content {
-            padding: 20px;
+            padding: 25px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -314,7 +367,7 @@
             transform: translateZ(20px);
         }
 
-        .event-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; color: #fff; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .event-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: #fff; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 
         .event-details {
             display: flex;
@@ -325,10 +378,44 @@
             letter-spacing: 1px;
             font-weight: 700;
             width: 100%;
+            margin-bottom: 15px;
         }
 
         .badge { padding: 5px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); }
         .badge.team { background: rgba(244, 63, 94, 0.1); color: var(--accent-red); border-color: rgba(244, 63, 94, 0.3); }
+
+        /* --- UPDATED FONT SIZE FOR EVENT SNIPPET --- */
+        .event-snippet {
+            font-size: 0.65rem; /* Increased from 0.85rem */
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6; /* Increased for better readability */
+            flex-grow: 1;
+        }
+
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .event-card:hover .read-more-btn {
+            background: var(--accent-cyan);
+            color: var(--bg-main);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
 
         .cta-section { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 40px 20px; text-align: center; margin-bottom: 50px; backdrop-filter: blur(10px); }
         .register-btn { display: inline-block; background: var(--accent-cyan); color: var(--bg-main); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); margin-top: 20px; }
@@ -350,19 +437,45 @@
 
         footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
 
+        /* --- MOBILE OPTIMIZATIONS --- */
         @media (max-width: 768px) {
-            .event-title { font-size: 2.8rem; }
-            .info-grid { grid-template-columns: 1fr; }
-            .register-btn { width: 100%; }
-            .meta-box { flex-direction: column; gap: 15px; }
-            .hero-logo-container { width: 100px; height: 100px; }
-            .hero-logo-container::before { width: 120px; height: 120px; }
-            .hero-logo-container::after { width: 135px; height: 135px; }
-            .top-navbar { padding: 15px; }
+            .hero { padding: 100px 15px 30px; }
+            .event-title { font-size: 2.6rem; line-height: 1.2; }
+            .meta-box { flex-direction: column; gap: 12px; width: 100%; padding: 20px; border-radius: 16px; }
+            .meta-item { justify-content: center; font-size: 0.95rem; }
+            .hero-logo-container { width: 90px; height: 90px; }
+            .hero-logo-container::before { width: 110px; height: 110px; }
+            .hero-logo-container::after { width: 125px; height: 125px; }
+            .hero-logo-container img { width: 80px; height: 80px; }
+            .event-grid { grid-template-columns: 1fr; gap: 20px; }
+            .event-card:hover { transform: translateY(-5px); }
+            .event-card:hover .event-img-wrapper::after { display: none; }
+            .event-card:hover .event-image { transform: none; }
+            .register-btn { width: 100%; padding: 16px 20px; text-align: center; }
+            .info-grid { grid-template-columns: 1fr; gap: 15px; }
+            .info-card { padding: 20px; }
+            .contact-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+            .contact-item .phone a { width: 100%; justify-content: flex-start; }
+            .top-navbar { padding: 12px 15px; }
+            .nav-brand { font-size: 1rem; }
+            .nav-contact-btn { padding: 6px 15px; font-size: 0.85rem; }
+            .bg-scene svg { width: 300%; height: 300%; top: -100%; left: -100%; }
+            .binary-grid span { font-size: 1.5rem; }
+            .loading-text { font-size: 1.2rem; }
         }
     </style>
 </head>
 <body>
+
+    <!-- =========================================
+         HACKER LOADING SCREEN
+         ========================================= -->
+    <div id="loading-screen">
+        <div class="binary-grid" id="binary-container">
+            <!-- Binary numbers will be injected by JavaScript here -->
+        </div>
+        <div class="loading-text" id="loading-text">Initializing...</div>
+    </div>
 
     <!-- =========================================
          ANIMATED SVG BACKGROUND SCENE
@@ -370,7 +483,6 @@
     <div class="bg-scene">
         <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <!-- Neon Glow Filters -->
                 <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur stdDeviation="8" result="blur" />
                     <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -379,7 +491,6 @@
                     <feGaussianBlur stdDeviation="6" result="blur" />
                     <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
-                <!-- Gradient for lines -->
                 <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#06B6D4" stop-opacity="0" />
                     <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.5" />
@@ -387,7 +498,6 @@
                 </linearGradient>
             </defs>
 
-            <!-- Rotating Concentric Circles -->
             <g class="spin-slow">
                 <circle cx="500" cy="500" r="400" fill="none" stroke="#06B6D4" stroke-width="1" stroke-dasharray="10 20" opacity="0.3" />
                 <circle cx="500" cy="500" r="350" fill="none" stroke="#F43F5E" stroke-width="0.5" stroke-dasharray="5 15" opacity="0.2" />
@@ -397,7 +507,6 @@
                 <circle cx="500" cy="500" r="150" fill="none" stroke="#F43F5E" stroke-width="1" stroke-dasharray="20 40" opacity="0.3" />
             </g>
 
-            <!-- Floating Tech Nodes -->
             <g class="float-1">
                 <circle cx="200" cy="300" r="4" fill="#06B6D4" filter="url(#glow-cyan)" />
                 <circle cx="200" cy="300" r="2" fill="#fff" />
@@ -422,7 +531,6 @@
                 <line x1="300" y1="800" x2="150" y2="650" stroke="url(#line-grad)" stroke-width="2" />
             </g>
 
-            <!-- Pulsing Center Hexagon / Tech Shape -->
             <g class="pulse-opacity">
                 <polygon points="500,300 673,400 673,600 500,700 327,600 327,400" fill="none" stroke="#06B6D4" stroke-width="2" opacity="0.1" />
                 <polygon points="500,350 650,437 650,562 500,650 350,562 350,437" fill="none" stroke="#06B6D4" stroke-width="1" opacity="0.2" />
@@ -463,12 +571,11 @@
 
     <div class="container">
         <h2 class="section-title">Technical & Fun Events</h2>
-        <p class="section-subtitle">Click on any event to view specific rules</p>
+        <p class="section-subtitle">Click "Read More" to view full rules and register</p>
 
         <div class="event-grid">
             
-            <!-- Event 1 -->
-            <a href="event.html?id=treasure" class="event-card">
+            <a href="event.html?id=treasure" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="treasure.png" alt="Treasure Hunt" class="event-image">
                     <div class="img-overlay"></div>
@@ -477,11 +584,12 @@
                 <div class="event-content">
                     <div class="event-name">Treasure Hunt</div>
                     <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 3-5</span></div>
+                    <p class="event-snippet">Solve riddles, follow cryptic clues, and race across the campus to find the ultimate hidden treasure.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <!-- Event 2 -->
-            <a href="event.html?id=tech" class="event-card">
+            <a href="event.html?id=tech" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="tech.png" alt="Tech Challenge" class="event-image">
                     <div class="img-overlay"></div>
@@ -490,11 +598,12 @@
                 <div class="event-content">
                     <div class="event-name">Tech Challenge</div>
                     <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 1-2</span></div>
+                    <p class="event-snippet">Test your programming, debugging, and logical reasoning skills in a fast-paced multi-round battle.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <!-- Event 3 -->
-            <a href="event.html?id=freefire" class="event-card">
+            <a href="event.html?id=freefire" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="freefire.jpeg" alt="Free Fire" class="event-image">
                     <div class="img-overlay"></div>
@@ -503,11 +612,12 @@
                 <div class="event-content">
                     <div class="event-name">Free Fire</div>
                     <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
+                    <p class="event-snippet">Squad up for intense Battle Royale matches. Survive, eliminate, and secure the highest points to win.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <!-- Event 4 -->
-            <a href="event.html?id=bgmi" class="event-card">
+            <a href="event.html?id=bgmi" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="bgmi.jpg" alt="BGMI" class="event-image">
                     <div class="img-overlay"></div>
@@ -516,11 +626,12 @@
                 <div class="event-content">
                     <div class="event-name">BGMI</div>
                     <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
+                    <p class="event-snippet">Compete in custom rooms with your squad. Strategic gameplay and teamwork will decide the champion.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <!-- Event 5 -->
-            <a href="event.html?id=canva" class="event-card">
+            <a href="event.html?id=canva" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="canva.png" alt="Canva Logo Designing" class="event-image">
                     <div class="img-overlay"></div>
@@ -529,11 +640,12 @@
                 <div class="event-content">
                     <div class="event-name">Canva Logo Designing</div>
                     <div class="event-details"><span class="badge">Individual</span></div>
+                    <p class="event-snippet">Unleash your creativity! Design an original, impactful logo on a given theme using Canva.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <!-- Event 6 -->
-            <a href="event.html?id=video" class="event-card">
+            <a href="event.html?id=video" class="event-card event-link">
                 <div class="event-img-wrapper">
                     <img src="video.webp" alt="Videography" class="event-image">
                     <div class="img-overlay"></div>
@@ -542,6 +654,8 @@
                 <div class="event-content">
                     <div class="event-name">Videography / Photography</div>
                     <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
+                    <p class="event-snippet">Capture stunning visuals or a short cinematic video based on a surprise theme revealed on the spot.</p>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
         </div>
@@ -561,7 +675,6 @@
             <div class="info-card">
                 <h3>Contact Coordinators</h3>
                 
-                <!-- Coordinator 1 -->
                 <div class="contact-item">
                     <div class="name">Likith Rao M</div>
                     <div class="phone">
@@ -572,7 +685,6 @@
                     </div>
                 </div>
 
-                <!-- Coordinator 2 -->
                 <div class="contact-item">
                     <div class="name">Ajay Kumar</div>
                     <div class="phone">
@@ -583,7 +695,6 @@
                     </div>
                 </div>
 
-                <!-- Coordinator 3 -->
                 <div class="contact-item">
                     <div class="name">Sharath</div>
                     <div class="phone">
@@ -599,5 +710,57 @@
     </div>
 
     <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering</footer>
+
+    <!-- =========================================
+         JAVASCRIPT FOR 5-SECOND LOADING SCREEN
+         ========================================= -->
+    <script>
+        // 1. Generate Random Blinking 0s and 1s
+        function generateBinary() {
+            const container = document.getElementById('binary-container');
+            container.innerHTML = ''; // Clear existing
+            let binaryHTML = '';
+            // Generate 60 numbers for the grid
+            for (let i = 0; i < 60; i++) {
+                const bit = Math.random() > 0.5 ? '1' : '0';
+                // Add random animation delay to make it look chaotic
+                const delay = (Math.random() * 0.5).toFixed(2); 
+                binaryHTML += `<span style="animation-delay: -${delay}s">${bit}</span>`;
+            }
+            container.innerHTML = binaryHTML;
+        }
+
+        // 2. Intercept Clicks on Event Links
+        document.querySelectorAll('.event-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Stop immediate navigation
+                
+                const targetUrl = this.getAttribute('href'); // Get the destination URL
+                const loader = document.getElementById('loading-screen');
+                const loadingText = document.getElementById('loading-text');
+                
+                // Show Loading Screen
+                loader.style.display = 'flex';
+                generateBinary(); // Spawn 0s and 1s
+                
+                // Fake loading messages
+                let messages = ["Initializing...", "Bypassing Firewall...", "Accessing Event Data...", "Redirecting..."];
+                let msgIndex = 0;
+                
+                const msgInterval = setInterval(() => {
+                    msgIndex++;
+                    if (msgIndex < messages.length) {
+                        loadingText.innerText = messages[msgIndex];
+                    }
+                }, 1200); // Change text every 1.2 seconds
+                
+                // Wait 5 seconds (5000 milliseconds) then redirect
+                setTimeout(() => {
+                    clearInterval(msgInterval);
+                    window.location.href = targetUrl;
+                }, 5000); 
+            });
+        });
+    </script>
 </body>
 </html>
