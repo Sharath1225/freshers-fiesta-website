@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Freshers' Fiesta 2026 | Event Registration</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0B1120;        
+            --bg-card: #1E293B;        
+            --bg-card-hover: #26334D;
+            --text-main: #F8FAFC;      
+            --text-muted: #94A3B8;     
+            --accent-cyan: #06B6D4;    
+            --accent-red: #F43F5E;     
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* --- TOP NAVIGATION BAR --- */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .nav-contact-btn {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-contact-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-main);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 40px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+        }
+
+        .college-name {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .hero-logo-container {
+            width: 110px;
+            height: 110px;
+            margin: 15px auto; 
+            background-color: #ffffff; 
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4); 
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+
+        .dept-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .event-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .event-title span { color: var(--accent-cyan); }
+
+        .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
+
+        .meta-box {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 30px;
+            gap: 30px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-item { display: flex; align-items: center; gap: 10px; }
+        .meta-item svg { width: 20px; height: 20px; fill: var(--accent-cyan); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem; }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.2);
+            background: var(--bg-card-hover);
+        }
+
+        .event-img-wrapper { position: relative; width: 100%; height: 160px; overflow: hidden; background-color: #0B1120; }
+        .event-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .event-card:hover .event-image { transform: scale(1.1); }
+
+        .img-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 60%;
+            background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        .event-card:hover .img-overlay { background: linear-gradient(to top, var(--bg-card-hover) 0%, transparent 100%); }
+
+        .neon-line {
+            position: absolute;
+            bottom: 0; left: 0; width: 0%; height: 3px;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+            transition: width 0.4s ease;
+            z-index: 2;
+        }
+
+        .event-card:hover .neon-line { width: 100%; }
+
+        .event-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .event-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; color: #fff; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+        .event-details {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        .badge { padding: 5px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); }
+        .badge.team { background: rgba(244, 63, 94, 0.1); color: var(--accent-red); border-color: rgba(244, 63, 94, 0.3); }
+
+        .cta-section { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 40px 20px; text-align: center; margin-bottom: 50px; }
+        .register-btn { display: inline-block; background: var(--accent-cyan); color: var(--bg-main); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); margin-top: 20px; }
+        .register-btn:hover { background: #fff; transform: translateY(-2px); }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; scroll-margin-top: 80px; }
+        .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
+        .info-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--accent-cyan); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .rules-list { list-style: none; }
+        .rules-list li { margin-bottom: 12px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 10px; }
+        .rules-list li::before { content: '→'; color: var(--accent-red); font-weight: bold; }
+        
+        /* --- UPDATED CONTACT STYLES --- */
+        .contact-item { margin-bottom: 20px; }
+        .contact-item .role { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+        .contact-item .name { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .contact-item .phone { font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
+        .contact-item .phone a { color: var(--accent-cyan); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
+        .contact-item .phone a:hover { color: #fff; }
+        .contact-item .phone svg { width: 14px; height: 14px; fill: currentColor; }
+
+        footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .event-title { font-size: 2.8rem; }
+            .info-grid { grid-template-columns: 1fr; }
+            .register-btn { width: 100%; }
+            .meta-box { flex-direction: column; gap: 15px; }
+            .hero-logo-container { width: 80px; height: 80px; }
+            .top-navbar { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <nav class="top-navbar">
+        <div class="nav-brand">Freshers' Fiesta 2026</div>
+        <a href="#contact-section" class="nav-contact-btn">Contact Us</a>
+    </nav>
+
+    <header class="hero">
+        <div class="college-name">The Oxford College of Engineering</div>
+        <div class="hero-logo-container"><img src="images/logo.png" alt="College Logo"></div>
+        <div class="dept-name">Department of Master of Computer Applications</div>
+        <h1 class="event-title">Freshers' <span>Fiesta</span></h1>
+        <p class="tagline">New Faces | New Stories | Same Vibes!</p>
+
+        <div class="meta-box">
+            <div class="meta-item">
+                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+                10 December 2026
+            </div>
+            <div class="meta-item">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Oxford College Campus
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Technical & Fun Events</h2>
+        <p class="section-subtitle">Click on any event to view specific rules</p>
+
+        <div class="event-grid">
+            
+            <!-- Event 1 -->
+            <a href="event.html?id=treasure" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/treasure.png" alt="Treasure Hunt" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Treasure Hunt</div>
+                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 3-5</span></div>
+                </div>
+            </a>
+
+            <!-- Event 2 -->
+            <a href="event.html?id=tech" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/tech.png" alt="Tech Challenge" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Tech Challenge</div>
+                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 1-2</span></div>
+                </div>
+            </a>
+
+            <!-- Event 3 -->
+            <a href="event.html?id=freefire" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/freefire.jpeg" alt="Free Fire" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Free Fire</div>
+                    <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
+                </div>
+            </a>
+
+            <!-- Event 4 -->
+            <a href="event.html?id=bgmi" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/bgmi.jpg" alt="BGMI" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">BGMI</div>
+                    <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
+                </div>
+            </a>
+
+            <!-- Event 5 -->
+            <a href="event.html?id=canva" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/canva.png" alt="Canva Logo Designing" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Canva Logo Designing</div>
+                    <div class="event-details"><span class="badge">Individual</span></div>
+                </div>
+            </a>
+
+            <!-- Event 6 -->
+            <a href="event.html?id=video" class="event-card">
+                <div class="event-img-wrapper">
+                    <img src="images/video.webp" alt="Videography" class="event-image">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Videography / Photography</div>
+                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div class="info-grid" id="contact-section">
+            <div class="info-card">
+                <h3>General Rules</h3>
+                <ul class="rules-list">
+                    <li>Maximum 3 events per student.</li>
+                    <li>Team sizes must strictly match event specs.</li>
+                    <li>Carry your college ID card at all times.</li>
+                    <li>Report 15 minutes before your event.</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Contact Coordinators</h3>
+                
+                <!-- Coordinator 1 -->
+                <div class="contact-item">
+                    <div class="role"></div>
+                    <div class="name">Likith Rao M</div>
+                    <div class="phone">
+                        <a href="tel:+917026020991">
+                            <!-- Phone Icon SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            +91 98765 43210
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coordinator 2 -->
+                <div class="contact-item">
+                    <div class="role"></div>
+                    <div class="name">Ajay Kumar</div>
+                    <div class="phone">
+                        <a href="tel:+919380271645">
+                            <!-- Phone Icon SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            +91 93802 71645
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="role"></div>
+                    <div class="name">Sharath</div>
+                    <div class="phone">
+                        <a href="tel:+917204952179">
+                            <!-- Phone Icon SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            +91 7204952179
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering</footer>
+</body>
+</html>
