@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
-        /* (Keep all your existing CSS exactly the same) */
         :root {
             --bg-main: #0B1120;        
             --bg-card: #1E293B;        
@@ -194,7 +193,6 @@
                 Make sure you have read all the rules. Click below to register for <strong id="reg-event-name">this event</strong>.
             </p>
             
-            <!-- ID added to button so JavaScript can change the link dynamically -->
             <a href="#" id="dynamic-register-btn" target="_blank" class="register-btn">
                 Register for this Event
             </a>
@@ -205,12 +203,14 @@
     <script>
         // ⚠️ STEP 1: PASTE YOUR PRE-FILLED GOOGLE FORM LINKS HERE ⚠️
         const formLinks = {
-            treasure: "https://docs.google.com/forms/d/e/1FAIpQLSdZXzIhyyH8EHff_DTr9YVVyzDy1duxUhQDWF6rEX0u0Kfslg/viewform?usp=header",
-            tech: "https://docs.google.com/forms/d/e/1FAIpQLSfwz9V7exSRVJ_cJS-ZCpjWqPHwmBL0qXOB_JfY1hAvvVZHqQ/viewform?usp=publish-editor",
-            freefire: "https://docs.google.com/forms/d/e/1FAIpQLScXqhOt89uiRian9_wuQOJAvT4VtN8yUU7beYqEEwPxC4qG9w/viewform?usp=publish-editor",
-            bgmi: "https://docs.google.com/forms/d/e/1FAIpQLSfEtF1dLG6L-l9ctxiBmZDTqJA95cSSyeX9W2RWett4d9jk7A/viewform?usp=publish-editor",
-            canva: "https://docs.google.com/forms/d/e/1FAIpQLScij4diQLkL48EDi07FCKb28rH1awoKjHPm3MjR7BY1uCdNvQ/viewform?usp=publish-editor",
-            video: "https://docs.google.com/forms/d/e/1FAIpQLSdyS3kSrRBNhIjDpSfvnbGiWXQLoGO4ZTaM8_m6VAW-Y8orWA/viewform?usp=publish-editor",
+            treasure: "PASTE_YOUR_TREASURE_HUNT_LINK_HERE",
+            tech: "PASTE_YOUR_TECH_CHALLENGE_LINK_HERE",
+            freefire: "PASTE_YOUR_FREE_FIRE_LINK_HERE",
+            bgmi: "PASTE_YOUR_BGMI_LINK_HERE",
+            canva: "PASTE_YOUR_CANVA_LINK_HERE",
+            video: "PASTE_YOUR_VIDEOGRAPHY_LINK_HERE",
+            rangoli: "PASTE_YOUR_RANGOLI_LINK_HERE",
+            cricket: "PASTE_YOUR_CRICKET_LINK_HERE"
         };
 
         // Rules Database
@@ -278,33 +278,29 @@
                     </ul>
                 `
             },
+            // ⚠️ UPDATED FREE FIRE RULES HERE ⚠️
             freefire: {
                 name: "Free Fire",
                 type: "Squad (4 players)",
                 rules: `
-                    <h3>Round 1: Qualifier Round</h3>
+                    <h3>Group Stage</h3>
                     <ul>
-                        <li>All registered squads must join the designated match room using their registered accounts.</li>
-                        <li>Hacking, scripts, modified clients, or teaming with opponents is strictly prohibited.</li>
-                        <li>Points awarded based on placement and eliminations. Highest scoring squads qualify.</li>
+                        <li>Teams will be divided into <strong>2 Groups</strong>.</li>
+                        <li>Each team plays multiple Battle Royale (BR) matches.</li>
+                        <li>The <strong>Winner</strong> and <strong>Runner-up</strong> from each group will advance to the playoffs.</li>
                     </ul>
-                    <h3>Round 2: Semi-Final Round</h3>
+
+                    <h3>Playoff Bracket</h3>
                     <ul>
-                        <li>Organizers will announce the map, mode, room ID, and password.</li>
-                        <li>Substitutions are allowed only with prior approval.</li>
-                        <li>Deliberate disconnections or collusion may result in disqualification.</li>
+                        <li><strong>Qualifier 1:</strong> Group 1 Winner vs Group 2 Winner.<br><em>(Winner advances directly to the Grand Final)</em></li>
+                        <li><strong>Eliminator:</strong> Group 1 Runner-up vs Group 2 Runner-up.<br><em>(Loser is eliminated)</em></li>
+                        <li><strong>Qualifier 2:</strong> Loser of Qualifier 1 vs Winner of Eliminator.<br><em>(Winner advances to the Grand Final)</em></li>
                     </ul>
-                    <h3>Round 3: Grand Final</h3>
+
+                    <h3>Grand Final</h3>
                     <ul>
-                        <li>Match settings and team roster confirmed before the match begins.</li>
-                        <li>If two squads finish with the same total score, the announced tie-breaker will be applied.</li>
-                        <li>The squad with the highest verified score will be declared the winner.</li>
-                    </ul>
-                    <h3>General Rules</h3>
-                    <ul>
-                        <li>Emulators, controllers, macros, or external tools are prohibited.</li>
-                        <li>Network problems should be reported immediately; rematches are at organizers' discretion.</li>
-                        <li>Maintain sportsmanship and respect other players.</li>
+                        <li>Winner of Qualifier 1 vs Winner of Qualifier 2.</li>
+                        <li>The winning squad will be declared the champion.</li>
                     </ul>
                 `
             },
@@ -381,7 +377,42 @@
                     </ul>
                 `
             },
-        
+            rangoli: {
+                name: "Rangoli Competition",
+                type: "Individual / Team (1-2)",
+                rules: `
+                    <h3>Round 1: Creative Rangoli Challenge (45–60 mins)</h3>
+                    <ul>
+                        <li>Participants must create a rangoli based on the theme announced by the organizers.</li>
+                        <li>Participants may use coloured rangoli powder, flower petals, rice, or other approved materials.</li>
+                        <li>Participants must bring their own materials unless specified otherwise.</li>
+                        <li>The rangoli must be original; copying another participant's design is prohibited.</li>
+                        <li>The use of harmful chemicals, sharp objects, or unsafe materials is not allowed.</li>
+                        <li>Participants must keep their work area clean after completing the design.</li>
+                    </ul>
+                    <h3>General Conditions</h3>
+                    <ul>
+                        <li>The theme and time limit will be announced before the competition.</li>
+                        <li>Designs completed after the deadline may receive a penalty or be disqualified.</li>
+                        <li>The judges' decision will be final.</li>
+                    </ul>
+                `
+            },
+            cricket: {
+                name: "Cricket",
+                type: "Team (7-8 players)",
+                rules: `
+                    <h3>Event Guidelines</h3>
+                    <ul>
+                        <li>Standard knockout or league format depending on total registrations.</li>
+                        <li>Team must be ready 15 minutes before scheduled match time.</li>
+                        <li>Umpire's decision is final. Arguing with umpires will lead to penalties.</li>
+                        <li>Proper sports shoes and attire required.</li>
+                        <li>Any form of cheating or misbehavior will result in disqualification.</li>
+                    </ul>
+                    <p><em>(Detailed cricket rules and overs format will be announced by the sports coordinator prior to the match).</em></p>
+                `
+            }
         };
 
         // Load Data on Page Load
@@ -398,12 +429,10 @@
                 document.getElementById('event-badges').innerHTML = `<span class="badge">${eventData.type}</span>`;
                 document.getElementById('reg-event-name').innerText = eventData.name;
 
-                // STEP 2: Dynamically set the Register button link!
                 const registerBtn = document.getElementById('dynamic-register-btn');
                 if (formLinks[eventId] && formLinks[eventId] !== "PASTE_YOUR_" + eventId.toUpperCase() + "_LINK_HERE") {
                     registerBtn.href = formLinks[eventId];
                 } else {
-                    // Fallback if they haven't pasted the link yet
                     registerBtn.href = "YOUR_GENERAL_FORM_LINK_HERE"; 
                 }
                 
