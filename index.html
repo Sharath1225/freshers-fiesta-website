@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCA Freshers' Fiesta 2026 | Event Registration</title>
+    <title>Event Rules | Freshers' Fiesta</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
@@ -11,7 +11,6 @@
         :root {
             --bg-main: #0B1120;        
             --bg-card: #1E293B;        
-            --bg-card-hover: #26334D;
             --text-main: #F8FAFC;      
             --text-muted: #94A3B8;     
             --accent-cyan: #06B6D4;    
@@ -19,42 +18,46 @@
             --border: #334155;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
-            overflow-x: hidden;
             background-image: 
                 linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
             background-size: 40px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* --- TOP NAVIGATION BAR --- */
-        .top-navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(11, 17, 32, 0.85);
+        .top-nav {
+            background: rgba(30, 41, 59, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
-            z-index: 1000;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .nav-brand {
+        .back-btn {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
             font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            color: var(--text-muted);
-            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
         }
+        .back-btn:hover { color: #fff; }
 
         .nav-contact-btn {
             background: transparent;
@@ -74,366 +77,370 @@
             box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
         }
 
-        .hero {
-            text-align: center;
-            padding: 100px 20px 40px;
-            border-bottom: 1px solid var(--border);
-            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
-        }
-
-        .college-name {
-            font-size: 1rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .hero-logo-container {
-            width: 110px;
-            height: 110px;
-            margin: 15px auto; 
-            background-color: #ffffff; 
-            border-radius: 50%;
-            padding: 5px;
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4); 
-            border: 2px solid var(--accent-cyan);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-
-        .dept-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            color: var(--accent-cyan);
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-
-        .event-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 4rem;
-            font-weight: 700;
-            line-height: 1.1;
-            color: #ffffff;
-            margin-bottom: 15px;
-        }
-
-        .event-title span { color: var(--accent-cyan); }
-
-        .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
-
-        .meta-box {
-            display: inline-flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 15px 30px;
-            gap: 30px;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
-        }
-
-        .meta-item { display: flex; align-items: center; gap: 10px; }
-        .meta-item svg { width: 20px; height: 20px; fill: var(--accent-cyan); }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
-
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            text-align: center;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-
-        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem; }
-
-        .event-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-
-        .event-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .event-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.2);
-            background: var(--bg-card-hover);
-        }
-
-        .event-img-wrapper { position: relative; width: 100%; height: 160px; overflow: hidden; background-color: #0B1120; }
-        .event-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-        .event-card:hover .event-image { transform: scale(1.1); }
-
-        .img-overlay {
-            position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 60%;
-            background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
-            pointer-events: none;
-        }
-        
-        .event-card:hover .img-overlay { background: linear-gradient(to top, var(--bg-card-hover) 0%, transparent 100%); }
-
-        .neon-line {
-            position: absolute;
-            bottom: 0; left: 0; width: 0%; height: 3px;
-            background: var(--accent-cyan);
-            box-shadow: 0 0 10px var(--accent-cyan);
-            transition: width 0.4s ease;
-            z-index: 2;
-        }
-
-        .event-card:hover .neon-line { width: 100%; }
-
-        .event-content {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
             flex-grow: 1;
-            position: relative;
-            z-index: 2;
-        }
-
-        .event-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; color: #fff; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-
-        .event-details {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 700;
             width: 100%;
         }
 
-        .badge { padding: 5px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); }
-        .badge.team { background: rgba(244, 63, 94, 0.1); color: var(--accent-red); border-color: rgba(244, 63, 94, 0.3); }
+        .event-header { text-align: center; margin-bottom: 30px; }
 
-        .cta-section { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 40px 20px; text-align: center; margin-bottom: 50px; }
-        .register-btn { display: inline-block; background: var(--accent-cyan); color: var(--bg-main); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); margin-top: 20px; }
-        .register-btn:hover { background: #fff; transform: translateY(-2px); }
-        
-        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; scroll-margin-top: 80px; }
-        .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
-        .info-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--accent-cyan); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .rules-list { list-style: none; }
-        .rules-list li { margin-bottom: 12px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 10px; }
-        .rules-list li::before { content: '→'; color: var(--accent-red); font-weight: bold; }
-        
-        /* --- UPDATED CONTACT STYLES --- */
-        .contact-item { margin-bottom: 20px; }
-        .contact-item .role { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-        .contact-item .name { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
-        .contact-item .phone { font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif; }
-        .contact-item .phone a { color: var(--accent-cyan); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
-        .contact-item .phone a:hover { color: #fff; }
-        .contact-item .phone svg { width: 14px; height: 14px; fill: currentColor; }
+        .event-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
 
-        footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+        .badges { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rules-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .rules-box h3 {
+            color: var(--accent-cyan);
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .rules-box h3:first-child { margin-top: 0; }
+        
+        .rules-box p { margin-bottom: 15px; font-size: 1rem; color: var(--text-main); }
+        .rules-box ul { margin-left: 20px; margin-bottom: 20px; }
+        .rules-box li { margin-bottom: 10px; font-size: 0.95rem; color: var(--text-muted); }
+        .rules-box li::marker { color: var(--accent-red); }
+        .rules-box strong { color: #fff; }
+
+        .register-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .register-btn {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: var(--bg-main);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .register-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
 
         @media (max-width: 768px) {
-            .event-title { font-size: 2.8rem; }
-            .info-grid { grid-template-columns: 1fr; }
+            .event-header h1 { font-size: 2rem; }
+            .rules-box { padding: 20px; }
             .register-btn { width: 100%; }
-            .meta-box { flex-direction: column; gap: 15px; }
-            .hero-logo-container { width: 80px; height: 80px; }
-            .top-navbar { padding: 15px; }
+            .top-nav { padding: 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- TOP NAVIGATION -->
-    <nav class="top-navbar">
-        <div class="nav-brand">Freshers' Fiesta 2026</div>
-        <a href="#contact-section" class="nav-contact-btn">Contact Us</a>
+    <nav class="top-nav">
+        <a href="index.html" class="back-btn">← Back to Events</a>
+        <a href="index.html#contact-section" class="nav-contact-btn">Contact Us</a>
     </nav>
 
-    <header class="hero">
-        <div class="college-name">The Oxford College of Engineering</div>
-        <div class="hero-logo-container"><img src="logo.png" alt="College Logo"></div>
-        <div class="dept-name">Department of Master of Computer Applications</div>
-        <h1 class="event-title">Freshers' <span>Fiesta</span></h1>
-        <p class="tagline">New Faces | New Stories | Same Vibes!</p>
-
-        <div class="meta-box">
-            <div class="meta-item">
-                <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
-                10 December 2026
-            </div>
-            <div class="meta-item">
-                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                Oxford College Campus
-            </div>
-        </div>
-    </header>
-
     <div class="container">
-        <h2 class="section-title">Technical & Fun Events</h2>
-        <p class="section-subtitle">Click on any event to view specific rules</p>
+        
+        <div class="event-header">
+            <h1 id="page-title">Loading...</h1>
+            <div class="badges" id="event-badges"></div>
+        </div>
 
-        <div class="event-grid">
+        <div class="rules-box" id="rules-content"></div>
+
+        <div class="register-section">
+            <h2 style="font-family: 'Space Grotesk'; margin-bottom: 15px;">Ready for the Challenge?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+                Make sure you have read all the rules. Click below to register for <strong id="reg-event-name">this event</strong>.
+            </p>
             
-            <!-- Event 1 -->
-            <a href="event.html?id=treasure" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="treasure.png" alt="Treasure Hunt" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">Treasure Hunt</div>
-                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 3-5</span></div>
-                </div>
-            </a>
-
-            <!-- Event 2 -->
-            <a href="event.html?id=tech" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="tech.png" alt="Tech Challenge" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">Tech Challenge</div>
-                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 1-2</span></div>
-                </div>
-            </a>
-
-            <!-- Event 3 -->
-            <a href="event.html?id=freefire" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="freefire.jpeg" alt="Free Fire" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">Free Fire</div>
-                    <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
-                </div>
-            </a>
-
-            <!-- Event 4 -->
-            <a href="event.html?id=bgmi" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="bgmi.jpg" alt="BGMI" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">BGMI</div>
-                    <div class="event-details"><span class="badge team">Squad</span><span class="badge">Size: 4</span></div>
-                </div>
-            </a>
-
-            <!-- Event 5 -->
-            <a href="event.html?id=canva" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="canva.png" alt="Canva Logo Designing" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">Canva Logo Designing</div>
-                    <div class="event-details"><span class="badge">Individual</span></div>
-                </div>
-            </a>
-
-            <!-- Event 6 -->
-            <a href="event.html?id=video" class="event-card">
-                <div class="event-img-wrapper">
-                    <img src="video.webp" alt="Videography" class="event-image">
-                    <div class="img-overlay"></div>
-                    <div class="neon-line"></div>
-                </div>
-                <div class="event-content">
-                    <div class="event-name">Videography / Photography</div>
-                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
-                </div>
+            <a href="#" id="dynamic-register-btn" target="_blank" class="register-btn">
+                Register for this Event
             </a>
         </div>
 
-        <!-- CONTACT SECTION -->
-        <div class="info-grid" id="contact-section">
-            <div class="info-card">
-                <h3>General Rules</h3>
-                <ul class="rules-list">
-                    <li>Maximum 3 events per student.</li>
-                    <li>Team sizes must strictly match event specs.</li>
-                    <li>Carry your college ID card at all times.</li>
-                    <li>Report 15 minutes before your event.</li>
-                </ul>
-            </div>
-            
-            <div class="info-card">
-                <h3>Contact Coordinators</h3>
-                
-                <!-- Coordinator 1 -->
-                <div class="contact-item">
-                    <div class="role"></div>
-                    <div class="name">Likith Rao M</div>
-                    <div class="phone">
-                        <a href="tel:+917026020991">
-                            <!-- Phone Icon SVG -->
-                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            +91 98765 43210
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Coordinator 2 -->
-                <div class="contact-item">
-                    <div class="role"></div>
-                    <div class="name">Ajay Kumar</div>
-                    <div class="phone">
-                        <a href="tel:+919380271645">
-                            <!-- Phone Icon SVG -->
-                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            +91 93802 71645
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="role"></div>
-                    <div class="name">Sharath</div>
-                    <div class="phone">
-                        <a href="tel:+917204952179">
-                            <!-- Phone Icon SVG -->
-                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            +91 7204952179
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
     </div>
 
-    <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering</footer>
+    <script>
+        // ⚠️ STEP 1: PASTE YOUR PRE-FILLED GOOGLE FORM LINKS HERE ⚠️
+        const formLinks = {
+            treasure: "PASTE_YOUR_TREASURE_HUNT_LINK_HERE",
+            tech: "PASTE_YOUR_TECH_CHALLENGE_LINK_HERE",
+            freefire: "PASTE_YOUR_FREE_FIRE_LINK_HERE",
+            bgmi: "PASTE_YOUR_BGMI_LINK_HERE",
+            canva: "PASTE_YOUR_CANVA_LINK_HERE",
+            video: "PASTE_YOUR_VIDEOGRAPHY_LINK_HERE",
+            rangoli: "PASTE_YOUR_RANGOLI_LINK_HERE",
+            cricket: "PASTE_YOUR_CRICKET_LINK_HERE"
+        };
+
+        // Rules Database
+        const eventDatabase = {
+            treasure: {
+                name: "Treasure Hunt",
+                type: "Team (3-5 members)",
+                rules: `
+                    <h3>Round 1: Riddle Challenge (30 mins)</h3>
+                    <ul>
+                        <li>Each team will receive 5 riddles. Each correct answer carries <strong>10 points</strong>.</li>
+                        <li>Teams must submit all answers before the time limit.</li>
+                        <li>Mobile phones, internet searches, and help from other teams are strictly prohibited.</li>
+                        <li>Top-scoring teams will advance to Round 2.</li>
+                    </ul>
+                    <h3>Round 2: Clue and Checkpoint Hunt (20 mins)</h3>
+                    <ul>
+                        <li>Each qualified team will receive its first clue. Solving it directs you to the next checkpoint.</li>
+                        <li>A volunteer will verify the answer at each checkpoint. Each success earns <strong>10 points</strong>.</li>
+                        <li>Teams may request a hint, but each hint deducts <strong>5 points</strong>.</li>
+                        <li>Team members must stay together. Running in unsafe areas or entering restricted locations is prohibited.</li>
+                        <li>The top 3 teams with the highest checkpoint scores advance to the final round.</li>
+                    </ul>
+                    <h3>Round 3: Final Treasure Hunt (15 mins)</h3>
+                    <ul>
+                        <li>Each finalist team will receive a final puzzle or clue.</li>
+                        <li>Teams must solve the clue to identify the treasure's location and present the token to the coordinator.</li>
+                        <li>The treasure must not be moved or hidden by participants.</li>
+                        <li>The first team to find the correct treasure and receive official verification wins.</li>
+                    </ul>
+                    <h3>General Conditions</h3>
+                    <ul>
+                        <li>Participants must report 15 minutes before the event begins.</li>
+                        <li>Teams must not damage college property.</li>
+                        <li>The organizing committee's decision will be final.</li>
+                    </ul>
+                `
+            },
+            tech: {
+                name: "Tech Challenge",
+                type: "Individual / Team of 2",
+                rules: `
+                    <h3>Round 1: Technical Quiz (15 mins)</h3>
+                    <ul>
+                        <li>20 MCQs covering programming, computer fundamentals, output prediction, and logical reasoning.</li>
+                        <li>Each correct answer carries 1 point. No negative marking.</li>
+                        <li>Participants with the highest scores qualify for Round 2.</li>
+                    </ul>
+                    <h3>Round 2: Debugging & Output Challenge (20 mins)</h3>
+                    <ul>
+                        <li>Identify errors, predict outputs, and correct faulty code in C, C++, Java, or Python.</li>
+                        <li>Internet access, AI tools, and assistance from others are not permitted.</li>
+                    </ul>
+                    <h3>Round 3: Final Coding Challenge (30–45 mins)</h3>
+                    <ul>
+                        <li>Solve two coding problems: one easy and one moderate.</li>
+                        <li>Programs are evaluated using test cases, correctness, and logical efficiency.</li>
+                        <li>Participants must write their own code without external assistance.</li>
+                    </ul>
+                    <h3>General Rules</h3>
+                    <ul>
+                        <li>Mobile phones and external assistance are not allowed during the competition.</li>
+                        <li>Plagiarism or unfair practices may result in disqualification.</li>
+                        <li>In case of a tie, a separate technical question will be used as a tie-breaker.</li>
+                    </ul>
+                `
+            },
+            // ⚠️ UPDATED FREE FIRE RULES HERE ⚠️
+            freefire: {
+                name: "Free Fire",
+                type: "Squad (4 players)",
+                rules: `
+                    <h3>Group Stage</h3>
+                    <ul>
+                        <li>Teams will be divided into <strong>2 Groups</strong>.</li>
+                        <li>Each team plays multiple Battle Royale (BR) matches.</li>
+                        <li>The <strong>Winner</strong> and <strong>Runner-up</strong> from each group will advance to the playoffs.</li>
+                    </ul>
+
+                    <h3>Playoff Bracket</h3>
+                    <ul>
+                        <li><strong>Qualifier 1:</strong> Group 1 Winner vs Group 2 Winner.<br><em>(Winner advances directly to the Grand Final)</em></li>
+                        <li><strong>Eliminator:</strong> Group 1 Runner-up vs Group 2 Runner-up.<br><em>(Loser is eliminated)</em></li>
+                        <li><strong>Qualifier 2:</strong> Loser of Qualifier 1 vs Winner of Eliminator.<br><em>(Winner advances to the Grand Final)</em></li>
+                    </ul>
+
+                    <h3>Grand Final</h3>
+                    <ul>
+                        <li>Winner of Qualifier 1 vs Winner of Qualifier 2.</li>
+                        <li>The winning squad will be declared the champion.</li>
+                    </ul>
+                `
+            },
+            bgmi: {
+                name: "BGMI",
+                type: "Squad (4 players)",
+                rules: `
+                    <h3>Round 1: Qualifier Round</h3>
+                    <ul>
+                        <li>Each squad must contain 4 registered players using official accounts.</li>
+                        <li>Hacks, scripts, macros, teaming, or third-party tools are strictly prohibited.</li>
+                        <li>Points awarded for match placement and eliminations.</li>
+                    </ul>
+                    <h3>Round 2: Semi-Final Round</h3>
+                    <ul>
+                        <li>Only squads qualified from Round 1 may participate with their registered lineup.</li>
+                        <li>Players must not exploit glitches or coordinate with opposing squads.</li>
+                        <li>Unauthorized substitutions are prohibited.</li>
+                    </ul>
+                    <h3>Round 3: Grand Final</h3>
+                    <ul>
+                        <li>Team roster must be confirmed before the room opens.</li>
+                        <li>In case of a tie, the published tie-breaker will be used.</li>
+                        <li>The squad with the highest verified score will be declared the winner.</li>
+                    </ul>
+                    <h3>General Rules</h3>
+                    <ul>
+                        <li>Participants must report at least 15 minutes before the match.</li>
+                        <li>Players are responsible for ensuring devices are charged and the game is updated.</li>
+                        <li>Rematches for network or device issues will be decided by the organizers.</li>
+                    </ul>
+                `
+            },
+            canva: {
+                name: "Canva Logo Designing",
+                type: "Individual",
+                rules: `
+                    <h3>Round 1: Logo Design Challenge (45–60 mins)</h3>
+                    <ul>
+                        <li>Each participant must design a logo using Canva based on a common theme or brand name provided by the organizers.</li>
+                        <li>The logo must be original and created during the competition. Copying an existing logo is strictly prohibited.</li>
+                        <li>Participants may use Canva’s permitted design elements, shapes, fonts, and colours.</li>
+                        <li>The completed logo must be submitted before the deadline in PNG or JPG format.</li>
+                    </ul>
+                    <h3>General Conditions</h3>
+                    <ul>
+                        <li>Participants must report before the event starts.</li>
+                        <li>Late submissions may be disqualified.</li>
+                        <li>Plagiarism or copying will result in disqualification.</li>
+                        <li>Participants should be prepared to briefly explain their logo concept to the judges.</li>
+                    </ul>
+                `
+            },
+            video: {
+                name: "Videography / Photography",
+                type: "Individual / Team (2-4)",
+                rules: `
+                    <h3>Round 1: Theme-Based Challenge (60–90 mins)</h3>
+                    <ul>
+                        <li>Participants must create a short video (1-2 minutes) based on the theme announced at the beginning.</li>
+                        <li>The video must be original and created within the allotted time.</li>
+                        <li>Basic video-editing applications such as VN, CapCut, or Canva may be used.</li>
+                        <li>Previously recorded videos must not be used.</li>
+                        <li>Participants must obtain permission before recording identifiable people.</li>
+                        <li>Dangerous stunts and filming in restricted areas are not allowed.</li>
+                        <li>The final video must be submitted before the deadline in MP4 format.</li>
+                    </ul>
+                    <h3>General Conditions</h3>
+                    <ul>
+                        <li>All videos must follow the given theme and duration limit.</li>
+                        <li>Late submissions may be disqualified.</li>
+                        <li>Copyrighted music or footage must not be used without permission.</li>
+                        <li>The organizers are not responsible for device or battery issues.</li>
+                    </ul>
+                `
+            },
+            rangoli: {
+                name: "Rangoli Competition",
+                type: "Individual / Team (1-2)",
+                rules: `
+                    <h3>Round 1: Creative Rangoli Challenge (45–60 mins)</h3>
+                    <ul>
+                        <li>Participants must create a rangoli based on the theme announced by the organizers.</li>
+                        <li>Participants may use coloured rangoli powder, flower petals, rice, or other approved materials.</li>
+                        <li>Participants must bring their own materials unless specified otherwise.</li>
+                        <li>The rangoli must be original; copying another participant's design is prohibited.</li>
+                        <li>The use of harmful chemicals, sharp objects, or unsafe materials is not allowed.</li>
+                        <li>Participants must keep their work area clean after completing the design.</li>
+                    </ul>
+                    <h3>General Conditions</h3>
+                    <ul>
+                        <li>The theme and time limit will be announced before the competition.</li>
+                        <li>Designs completed after the deadline may receive a penalty or be disqualified.</li>
+                        <li>The judges' decision will be final.</li>
+                    </ul>
+                `
+            },
+            cricket: {
+                name: "Cricket",
+                type: "Team (7-8 players)",
+                rules: `
+                    <h3>Event Guidelines</h3>
+                    <ul>
+                        <li>Standard knockout or league format depending on total registrations.</li>
+                        <li>Team must be ready 15 minutes before scheduled match time.</li>
+                        <li>Umpire's decision is final. Arguing with umpires will lead to penalties.</li>
+                        <li>Proper sports shoes and attire required.</li>
+                        <li>Any form of cheating or misbehavior will result in disqualification.</li>
+                    </ul>
+                    <p><em>(Detailed cricket rules and overs format will be announced by the sports coordinator prior to the match).</em></p>
+                `
+            }
+        };
+
+        // Load Data on Page Load
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('id');
+
+            if (eventId && eventDatabase[eventId]) {
+                const eventData = eventDatabase[eventId];
+
+                document.title = eventData.name + " | Rules";
+                document.getElementById('page-title').innerText = eventData.name;
+                document.getElementById('rules-content').innerHTML = eventData.rules;
+                document.getElementById('event-badges').innerHTML = `<span class="badge">${eventData.type}</span>`;
+                document.getElementById('reg-event-name').innerText = eventData.name;
+
+                const registerBtn = document.getElementById('dynamic-register-btn');
+                if (formLinks[eventId] && formLinks[eventId] !== "PASTE_YOUR_" + eventId.toUpperCase() + "_LINK_HERE") {
+                    registerBtn.href = formLinks[eventId];
+                } else {
+                    registerBtn.href = "YOUR_GENERAL_FORM_LINK_HERE"; 
+                }
+                
+            } else {
+                document.getElementById('page-title').innerText = "Event Not Found";
+                document.getElementById('rules-content').innerHTML = "<p>Please go back and select a valid event from the home page.</p>";
+            }
+        };
+    </script>
 </body>
 </html>
