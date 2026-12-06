@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MCA Freshers' Fiesta 2026 | Event Registration</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -31,7 +31,7 @@
         }
 
         /* =========================================
-           HACKER LOADING SCREEN
+           ADVANCED LOADING SCREEN
            ========================================= */
         #loading-screen {
             position: fixed;
@@ -46,6 +46,7 @@
             overflow: hidden;
         }
 
+        /* --- Default Binary Loader (For other events) --- */
         .binary-grid {
             display: flex;
             flex-wrap: wrap;
@@ -74,20 +75,382 @@
             100% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 15px currentColor; }
         }
 
+        /* =========================================
+           TREASURE HUNT: ANIMATED TREASURE MAP LOADER
+           ========================================= */
+        #treasure-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+        .treasure-scene {
+            width: 220px;
+            height: 180px;
+            position: relative;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .treasure-map {
+            position: absolute;
+            width: 145px;
+            height: 112px;
+            border: 2px solid #d6a85c;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f8e4ad, #d8ad67);
+            box-shadow: 0 0 24px rgba(245, 183, 76, .25);
+            transform: rotate(-7deg);
+            overflow: hidden;
+            animation: mapDrift 2.5s ease-in-out infinite;
+        }
+        .treasure-map::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px dashed rgba(112, 67, 20, .65);
+            border-radius: 5px;
+        }
+        .map-route {
+            position: absolute;
+            left: 26px;
+            top: 23px;
+            width: 78px;
+            height: 56px;
+            border: 3px dashed #8b4513;
+            border-left-color: transparent;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            transform: rotate(20deg);
+        }
+        .map-x {
+            position: absolute;
+            right: 23px;
+            bottom: 14px;
+            color: #b91c1c;
+            font-size: 32px;
+            line-height: 1;
+            font-weight: 900;
+            text-shadow: 0 0 8px rgba(185, 28, 28, .25);
+            animation: mapXPulse 1s ease-in-out infinite alternate;
+        }
+        .treasure-chest {
+            position: absolute;
+            z-index: 2;
+            bottom: 12px;
+            font-size: 54px;
+            filter: drop-shadow(0 0 13px rgba(251, 191, 36, .5));
+            animation: chestBounce 1.4s ease-in-out infinite;
+        }
+        .treasure-spark {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 22px;
+            animation: treasureSpark 1.5s ease-in-out infinite;
+        }
+        .treasure-spark.one { top: 9px; right: 30px; }
+        .treasure-spark.two { top: 45px; left: 14px; animation-delay: .5s; color: #67e8f9; }
+        .treasure-spark.three { bottom: 12px; right: 22px; animation-delay: .9s; }
+        .treasure-progress {
+            width: 260px;
+            max-width: 85%;
+            height: 6px;
+            margin-top: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255,255,255,.12);
+        }
+        #treasure-progress-bar {
+            width: 0;
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f59e0b, #fde68a, #22d3ee);
+            box-shadow: 0 0 12px rgba(251,191,36,.7);
+        }
+        .treasure-caption {
+            margin-top: 11px;
+            color: #fcd34d;
+            font-family: 'Fira Code', monospace;
+            font-size: .8rem;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        @keyframes mapDrift { 0%,100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-7px) rotate(-3deg); } }
+        @keyframes mapXPulse { from { transform: scale(.9); opacity: .65; } to { transform: scale(1.15); opacity: 1; } }
+        @keyframes chestBounce { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+        @keyframes treasureSpark { 0%,100% { opacity: .25; transform: scale(.65) rotate(0); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } }
+        @keyframes treasureProgress { to { width: 100%; } }
+
+        /* =========================================
+           FREE FIRE CROSSHAIR LOADER
+           ========================================= */
+        #freefire-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .ff-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Shrinking Safe Zone Ring */
+        .ff-zone-ring {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px dashed var(--accent-red);
+            animation: shrinkZone 2s infinite alternate linear;
+        }
+
+        /* Outer Pulsing Ring */
+        .ff-outer-ring {
+            position: absolute;
+            top: -10px; left: -10px; 
+            width: calc(100% + 20px); height: calc(100% + 20px);
+            border-radius: 50%;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            animation: pulseRing 1.5s infinite alternate;
+        }
+
+        /* Crosshair SVG */
+        .ff-crosshair-svg {
+            width: 100px;
+            height: 100px;
+            filter: drop-shadow(0 0 10px var(--accent-cyan));
+            animation: pulseCrosshair 1s infinite alternate;
+        }
+
+        @keyframes shrinkZone {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(0.6); opacity: 1; box-shadow: 0 0 20px rgba(244, 63, 94, 0.4); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.1; }
+            100% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        @keyframes pulseCrosshair {
+            0% { transform: scale(0.95); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Loading Text */
         .loading-text {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Fira Code', monospace;
             font-size: 1.5rem;
             color: #fff;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             animation: pulseText 1s infinite alternate;
             text-align: center;
+            min-height: 40px;
         }
 
         @keyframes pulseText {
             from { opacity: 0.5; text-shadow: none; }
             to { opacity: 1; text-shadow: 0 0 15px var(--accent-cyan); }
         }
+
+
+
+        /* =========================================
+           BGMI BATTLEFIELD LOADER
+           ========================================= */
+        #bgmi-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .bgmi-radar {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            border: 2px solid #38bdf8;
+            border-radius: 50%;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #102b42 0%, #050810 75%);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25),
+                        inset 0 0 25px rgba(56, 189, 248, 0.15);
+            overflow: hidden;
+        }
+
+        .bgmi-radar::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed #38bdf8;
+            border-radius: 50%;
+            animation: bgmiRotate 8s linear infinite;
+        }
+
+        .bgmi-radar::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            top: 0;
+            left: 50%;
+            transform-origin: bottom left;
+            background: linear-gradient(45deg, transparent 45%, rgba(56, 189, 248, 0.65) 100%);
+            animation: bgmiSweep 2s linear infinite;
+        }
+
+        .bgmi-crosshair {
+            z-index: 2;
+            font-size: 65px;
+            color: #facc15;
+            text-shadow: 0 0 15px #facc15;
+            animation: bgmiPulse 1s ease-in-out infinite alternate;
+        }
+
+        .bgmi-progress {
+            width: 260px;
+            max-width: 85%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 22px;
+            border: 1px solid #334155;
+        }
+
+        .bgmi-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #facc15);
+            box-shadow: 0 0 12px #38bdf8;
+        }
+
+        .bgmi-caption {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @keyframes bgmiRotate { to { transform: rotate(360deg); } }
+        @keyframes bgmiSweep { to { transform: rotate(360deg); } }
+        @keyframes bgmiPulse {
+            from { transform: scale(0.9); opacity: 0.7; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+        @keyframes bgmiProgress { to { width: 100%; } }
+
+
+        /* =========================================
+           CANVA LOGO DESIGN CREATIVE LOADER
+           ========================================= */
+        #canva-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+        .canva-artboard {
+            width: 170px;
+            height: 170px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #10243d, #17102f 55%, #311331);
+            border: 1px solid rgba(255,255,255,.22);
+            box-shadow: 0 0 35px rgba(124, 58, 237, .28), inset 0 0 25px rgba(255,255,255,.04);
+            overflow: hidden;
+        }
+        .canva-artboard::before, .canva-artboard::after {
+            content: '';
+            position: absolute;
+            width: 120px; height: 120px;
+            border: 2px solid rgba(255,255,255,.2);
+            border-radius: 34% 66% 62% 38% / 40% 38% 62% 60%;
+            animation: canvaOrbit 5s linear infinite;
+        }
+        .canva-artboard::after {
+            width: 90px; height: 90px;
+            border-color: rgba(45, 212, 191, .7);
+            animation-direction: reverse;
+            animation-duration: 3.5s;
+        }
+        .canva-pencil { z-index: 2; font-size: 62px; line-height: 1; filter: drop-shadow(0 0 12px rgba(255,255,255,.45)); animation: canvaDraw 1.4s ease-in-out infinite alternate; }
+        .canva-spark { position: absolute; color: #f9a8d4; font-size: 22px; animation: canvaSpark 1.8s ease-in-out infinite; }
+        .canva-spark.one { top: 22px; right: 28px; }
+        .canva-spark.two { bottom: 24px; left: 25px; animation-delay: .6s; color: #5eead4; }
+        .canva-progress { width: 260px; max-width: 85%; height: 6px; background: #20213c; border-radius: 10px; overflow: hidden; margin-top: 20px; }
+        .canva-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #fbbf24); box-shadow: 0 0 12px #a78bfa; }
+        .canva-caption { margin-top: 12px; color: #c4b5fd; font-family: 'Fira Code', monospace; font-size: .85rem; letter-spacing: 2px; text-align: center; }
+        @keyframes canvaOrbit { to { transform: rotate(360deg); } }
+        @keyframes canvaDraw { from { transform: rotate(-12deg) scale(.92); } to { transform: rotate(12deg) scale(1.08); } }
+        @keyframes canvaSpark { 0%,100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
+        @keyframes canvaProgress { to { width: 100%; } }
+
+
+        /* =========================================
+           VIDEOGRAPHY / PHOTOGRAPHY CINEMATIC LOADER
+           ========================================= */
+        #video-loader {
+            display: none; flex-direction: column; align-items: center;
+            justify-content: center; width: 100%; padding: 20px;
+        }
+        .video-camera {
+            position: relative; width: 190px; height: 150px; margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: center;
+            animation: videoFloat 2s ease-in-out infinite;
+        }
+        .video-camera-body {
+            position: relative; width: 112px; height: 76px; border-radius: 15px;
+            border: 2px solid #38bdf8;
+            background: linear-gradient(145deg, #172554, #111827);
+            box-shadow: 0 0 28px rgba(56,189,248,.3), inset 0 0 18px rgba(56,189,248,.12);
+            display: flex; align-items: center; justify-content: center; z-index: 2;
+        }
+        .video-lens {
+            width: 49px; height: 49px; border-radius: 50%; border: 5px solid #7dd3fc;
+            background: radial-gradient(circle at 35% 30%, #e0f2fe 0 5%, #0ea5e9 12%, #172554 42%, #020617 70%);
+            box-shadow: 0 0 18px rgba(14,165,233,.75), inset 0 0 10px #38bdf8;
+            animation: videoLens 2s ease-in-out infinite;
+        }
+        .video-top { position: absolute; width: 42px; height: 12px; top: 26px; left: 39px; border-radius: 6px 6px 0 0; background: #38bdf8; }
+        .video-reel { position: absolute; top: 15px; width: 34px; height: 34px; border: 3px solid #a78bfa; border-radius: 50%; animation: videoSpin 4s linear infinite; }
+        .video-reel.left { left: 28px; } .video-reel.right { right: 28px; animation-direction: reverse; }
+        .video-reel::before, .video-reel::after { content: ''; position: absolute; background: #a78bfa; border-radius: 50%; width: 7px; height: 7px; }
+        .video-reel::before { top: 5px; left: 5px; } .video-reel::after { bottom: 5px; right: 5px; }
+        .video-flash { position: absolute; color: #facc15; font-size: 23px; animation: videoFlash 1.5s ease-in-out infinite; }
+        .video-flash.one { top: 0; right: 18px; } .video-flash.two { bottom: 0; left: 20px; animation-delay: .7s; color: #67e8f9; }
+        .video-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #172033; border-radius: 10px; overflow: hidden; }
+        .video-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6); box-shadow: 0 0 12px #38bdf8; }
+        .video-caption { margin-top: 12px; color: #7dd3fc; font-family: 'Fira Code', monospace; font-size: .85rem; letter-spacing: 2px; text-align: center; }
+        @keyframes videoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes videoLens { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+        @keyframes videoSpin { to { transform: rotate(360deg); } }
+        @keyframes videoFlash { 0%,100% { opacity: .35; transform: scale(.75) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(20deg); } }
+        @keyframes videoProgress { to { width: 100%; } }
 
         /* =========================================
            ANIMATED SVG BACKGROUND SCENE
@@ -384,13 +747,12 @@
         .badge { padding: 5px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-muted); }
         .badge.team { background: rgba(244, 63, 94, 0.1); color: var(--accent-red); border-color: rgba(244, 63, 94, 0.3); }
 
-        /* --- UPDATED FONT SIZE FOR EVENT SNIPPET --- */
         .event-snippet {
-            font-size: 0.65rem; /* Increased from 0.85rem */
+            font-size: 0.95rem;
             color: var(--text-muted);
             text-align: center;
             margin-bottom: 20px;
-            line-height: 1.6; /* Increased for better readability */
+            line-height: 1.6;
             flex-grow: 1;
         }
 
@@ -462,19 +824,100 @@
             .bg-scene svg { width: 300%; height: 300%; top: -100%; left: -100%; }
             .binary-grid span { font-size: 1.5rem; }
             .loading-text { font-size: 1.2rem; }
+            .compass-container, .ff-container { width: 120px; height: 120px; }
         }
     </style>
 </head>
 <body>
 
     <!-- =========================================
-         HACKER LOADING SCREEN
+         ADVANCED LOADING SCREEN
          ========================================= -->
     <div id="loading-screen">
-        <div class="binary-grid" id="binary-container">
-            <!-- Binary numbers will be injected by JavaScript here -->
+        
+        <!-- Default Binary Loader -->
+        <div id="binary-loader" style="display: none; flex-direction: column; align-items: center; width: 100%;">
+            <div class="binary-grid" id="binary-container"></div>
+            <div class="loading-text" id="binary-text">Initializing...</div>
         </div>
-        <div class="loading-text" id="loading-text">Initializing...</div>
+
+        <!-- Treasure Hunt Animated Treasure Map Loader -->
+        <div id="treasure-loader">
+            <div class="treasure-scene">
+                <div class="treasure-map">
+                    <div class="map-route"></div>
+                    <div class="map-x">X</div>
+                </div>
+                <span class="treasure-chest">🗝️</span>
+                <span class="treasure-spark one">✦</span>
+                <span class="treasure-spark two">✧</span>
+                <span class="treasure-spark three">✦</span>
+            </div>
+            <div class="loading-text" id="treasure-text">UNFOLDING THE TREASURE MAP...</div>
+            <div class="treasure-progress"><div id="treasure-progress-bar"></div></div>
+            <div class="treasure-caption" id="treasure-caption">FOLLOW THE CLUES • FIND THE TREASURE</div>
+        </div>
+
+        <!-- Free Fire Crosshair Loader -->
+        <div id="freefire-loader">
+            <div class="ff-container">
+                <div class="ff-outer-ring"></div>
+                <div class="ff-zone-ring"></div>
+                <svg class="ff-crosshair-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--accent-cyan)" stroke-width="2" />
+                    <line x1="50" y1="5" x2="50" y2="25" stroke="var(--accent-cyan)" stroke-width="3" stroke-linecap="round" />
+                    <line x1="50" y1="75" x2="50" y2="95" stroke="var(--accent-cyan)" stroke-width="3" stroke-linecap="round" />
+                    <line x1="5" y1="50" x2="25" y2="50" stroke="var(--accent-cyan)" stroke-width="3" stroke-linecap="round" />
+                    <line x1="75" y1="50" x2="95" y2="50" stroke="var(--accent-cyan)" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="50" cy="50" r="3" fill="var(--accent-red)" />
+                </svg>
+            </div>
+            <div class="loading-text" id="freefire-text">Deploying to the island...</div>
+        </div>
+
+
+
+        <!-- BGMI Battlefield Loader -->
+        <div id="bgmi-loader">
+            <div class="bgmi-radar">
+                <div class="bgmi-crosshair">⌖</div>
+            </div>
+            <div class="loading-text" id="bgmi-text">ENTERING BATTLEGROUNDS...</div>
+            <div class="bgmi-progress">
+                <div class="bgmi-progress-bar" id="bgmi-progress-bar"></div>
+            </div>
+            <div class="bgmi-caption" id="bgmi-caption">PREPARING YOUR SQUAD</div>
+        </div>
+
+
+        <!-- Canva Logo Designing Creative Loader -->
+        <div id="canva-loader">
+            <div class="canva-artboard">
+                <div class="canva-pencil">✎</div>
+                <span class="canva-spark one">✦</span>
+                <span class="canva-spark two">✧</span>
+            </div>
+            <div class="loading-text" id="canva-text">SETTING UP YOUR ARTBOARD...</div>
+            <div class="canva-progress"><div class="canva-progress-bar" id="canva-progress-bar"></div></div>
+            <div class="canva-caption" id="canva-caption">UNLEASH YOUR CREATIVITY</div>
+        </div>
+
+
+        <!-- Videography / Photography Cinematic Loader -->
+        <div id="video-loader">
+            <div class="video-camera">
+                <div class="video-reel left"></div>
+                <div class="video-reel right"></div>
+                <div class="video-top"></div>
+                <div class="video-camera-body"><div class="video-lens"></div></div>
+                <span class="video-flash one">✦</span>
+                <span class="video-flash two">✧</span>
+            </div>
+            <div class="loading-text" id="video-text">SETTING UP THE CAMERA...</div>
+            <div class="video-progress"><div class="video-progress-bar" id="video-progress-bar"></div></div>
+            <div class="video-caption" id="video-caption">EVERY FRAME TELLS A STORY</div>
+        </div>
+
     </div>
 
     <!-- =========================================
@@ -575,7 +1018,8 @@
 
         <div class="event-grid">
             
-            <a href="event.html?id=treasure" class="event-card event-link">
+            <!-- Event 1 -->
+            <a href="event.html?id=treasure" class="event-card event-link" data-event="treasure">
                 <div class="event-img-wrapper">
                     <img src="treasure.png" alt="Treasure Hunt" class="event-image">
                     <div class="img-overlay"></div>
@@ -583,13 +1027,14 @@
                 </div>
                 <div class="event-content">
                     <div class="event-name">Treasure Hunt</div>
-                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 3-5</span></div>
+                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 2</span></div>
                     <p class="event-snippet">Solve riddles, follow cryptic clues, and race across the campus to find the ultimate hidden treasure.</p>
                     <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
-            <a href="event.html?id=tech" class="event-card event-link">
+            <!-- Event 2 -->
+            <a href="event.html?id=tech" class="event-card event-link" data-event="tech">
                 <div class="event-img-wrapper">
                     <img src="tech.png" alt="Tech Challenge" class="event-image">
                     <div class="img-overlay"></div>
@@ -603,7 +1048,8 @@
                 </div>
             </a>
 
-            <a href="event.html?id=freefire" class="event-card event-link">
+            <!-- Event 3 -->
+            <a href="event.html?id=freefire" class="event-card event-link" data-event="freefire">
                 <div class="event-img-wrapper">
                     <img src="freefire.jpeg" alt="Free Fire" class="event-image">
                     <div class="img-overlay"></div>
@@ -617,7 +1063,8 @@
                 </div>
             </a>
 
-            <a href="event.html?id=bgmi" class="event-card event-link">
+            <!-- Event 4 -->
+            <a href="event.html?id=bgmi" class="event-card event-link" data-event="bgmi">
                 <div class="event-img-wrapper">
                     <img src="bgmi.jpg" alt="BGMI" class="event-image">
                     <div class="img-overlay"></div>
@@ -631,7 +1078,8 @@
                 </div>
             </a>
 
-            <a href="event.html?id=canva" class="event-card event-link">
+            <!-- Event 5 -->
+            <a href="event.html?id=canva" class="event-card event-link" data-event="canva">
                 <div class="event-img-wrapper">
                     <img src="canva.png" alt="Canva Logo Designing" class="event-image">
                     <div class="img-overlay"></div>
@@ -645,7 +1093,8 @@
                 </div>
             </a>
 
-            <a href="event.html?id=video" class="event-card event-link">
+            <!-- Event 6 -->
+            <a href="event.html?id=video" class="event-card event-link" data-event="video">
                 <div class="event-img-wrapper">
                     <img src="video.webp" alt="Videography" class="event-image">
                     <div class="img-overlay"></div>
@@ -653,7 +1102,7 @@
                 </div>
                 <div class="event-content">
                     <div class="event-name">Videography / Photography</div>
-                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
+                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1 or 2</span></div>
                     <p class="event-snippet">Capture stunning visuals or a short cinematic video based on a surprise theme revealed on the spot.</p>
                     <span class="read-more-btn">Read More ➔</span>
                 </div>
@@ -712,53 +1161,231 @@
     <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering</footer>
 
     <!-- =========================================
-         JAVASCRIPT FOR 5-SECOND LOADING SCREEN
+         JAVASCRIPT FOR CUSTOM LOADERS
          ========================================= -->
     <script>
-        // 1. Generate Random Blinking 0s and 1s
+        // Generate the default binary loader for other events.
         function generateBinary() {
             const container = document.getElementById('binary-container');
-            container.innerHTML = ''; // Clear existing
             let binaryHTML = '';
-            // Generate 60 numbers for the grid
             for (let i = 0; i < 60; i++) {
                 const bit = Math.random() > 0.5 ? '1' : '0';
-                // Add random animation delay to make it look chaotic
-                const delay = (Math.random() * 0.5).toFixed(2); 
+                const delay = (Math.random() * 0.5).toFixed(2);
                 binaryHTML += `<span style="animation-delay: -${delay}s">${bit}</span>`;
             }
             container.innerHTML = binaryHTML;
         }
 
-        // 2. Intercept Clicks on Event Links
+        // Show the matching loader when an event card is clicked.
         document.querySelectorAll('.event-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); // Stop immediate navigation
-                
-                const targetUrl = this.getAttribute('href'); // Get the destination URL
-                const loader = document.getElementById('loading-screen');
-                const loadingText = document.getElementById('loading-text');
-                
-                // Show Loading Screen
-                loader.style.display = 'flex';
-                generateBinary(); // Spawn 0s and 1s
-                
-                // Fake loading messages
-                let messages = ["Initializing...", "Bypassing Firewall...", "Accessing Event Data...", "Redirecting..."];
-                let msgIndex = 0;
-                
-                const msgInterval = setInterval(() => {
-                    msgIndex++;
-                    if (msgIndex < messages.length) {
-                        loadingText.innerText = messages[msgIndex];
-                    }
-                }, 1200); // Change text every 1.2 seconds
-                
-                // Wait 5 seconds (5000 milliseconds) then redirect
-                setTimeout(() => {
-                    clearInterval(msgInterval);
-                    window.location.href = targetUrl;
-                }, 5000); 
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetUrl = this.getAttribute('href');
+                const eventType = this.getAttribute('data-event');
+
+                const loaderScreen = document.getElementById('loading-screen');
+                const binaryLoader = document.getElementById('binary-loader');
+                const treasureLoader = document.getElementById('treasure-loader');
+                const freefireLoader = document.getElementById('freefire-loader');
+                const bgmiLoader = document.getElementById('bgmi-loader');
+                const canvaLoader = document.getElementById('canva-loader');
+                const videoLoader = document.getElementById('video-loader');
+
+                // Show the full-screen loader and hide every individual loader.
+                loaderScreen.style.display = 'flex';
+                binaryLoader.style.display = 'none';
+                treasureLoader.style.display = 'none';
+                freefireLoader.style.display = 'none';
+                bgmiLoader.style.display = 'none';
+                canvaLoader.style.display = 'none';
+                videoLoader.style.display = 'none';
+
+                if (eventType === 'treasure') {
+                    treasureLoader.style.display = 'flex';
+                    const treasureText = document.getElementById('treasure-text');
+                    const treasureCaption = document.getElementById('treasure-caption');
+                    const treasureProgress = document.getElementById('treasure-progress-bar');
+                    const messages = [
+                        'UNFOLDING THE TREASURE MAP...',
+                        'SEARCHING FOR HIDDEN CLUES...',
+                        'FOLLOWING THE SECRET ROUTE...',
+                        'X MARKS THE SPOT!'
+                    ];
+                    const captions = [
+                        'YOUR ADVENTURE BEGINS',
+                        'EVERY CLUE MATTERS',
+                        'THE TREASURE IS NEAR',
+                        'READY, EXPLORER?'
+                    ];
+                    treasureProgress.style.animation = 'none';
+                    void treasureProgress.offsetWidth;
+                    treasureProgress.style.animation = 'treasureProgress 4.5s linear forwards';
+                    let index = 0;
+                    treasureText.innerText = messages[0];
+                    treasureCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            treasureText.innerText = messages[index];
+                            treasureCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else if (eventType === 'freefire') {
+                    freefireLoader.style.display = 'flex';
+                    const ffText = document.getElementById('freefire-text');
+                    const messages = [
+                        'Deploying to the island...',
+                        'Searching for loot...',
+                        'Zone is shrinking...',
+                        'Booyah!'
+                    ];
+                    let index = 0;
+                    ffText.innerText = messages[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) ffText.innerText = messages[index];
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else if (eventType === 'bgmi') {
+                    bgmiLoader.style.display = 'flex';
+                    const bgmiText = document.getElementById('bgmi-text');
+                    const bgmiCaption = document.getElementById('bgmi-caption');
+                    const progressBar = document.getElementById('bgmi-progress-bar');
+                    const messages = [
+                        'ENTERING BATTLEGROUNDS...',
+                        'SCANNING THE BATTLE ZONE...',
+                        'PREPARING YOUR SQUAD...',
+                        'READY FOR BATTLE!'
+                    ];
+                    const captions = [
+                        'INITIALIZING MISSION',
+                        'LOCATING SAFE ZONE',
+                        'EQUIPPING YOUR SQUAD',
+                        'MISSION READY'
+                    ];
+
+                    // Restart the progress animation each time BGMI is clicked.
+                    progressBar.style.animation = 'none';
+                    void progressBar.offsetWidth;
+                    progressBar.style.animation = 'bgmiProgress 4.5s linear forwards';
+
+                    let index = 0;
+                    bgmiText.innerText = messages[0];
+                    bgmiCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            bgmiText.innerText = messages[index];
+                            bgmiCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else if (eventType === 'canva') {
+                    canvaLoader.style.display = 'flex';
+                    const canvaText = document.getElementById('canva-text');
+                    const canvaCaption = document.getElementById('canva-caption');
+                    const progressBar = document.getElementById('canva-progress-bar');
+                    const messages = [
+                        'SETTING UP YOUR ARTBOARD...',
+                        'EXPLORING COLORS AND SHAPES...',
+                        'CRAFTING YOUR LOGO CONCEPT...',
+                        'YOUR CREATIVE SPACE IS READY!'
+                    ];
+                    const captions = [
+                        'UNLEASH YOUR CREATIVITY',
+                        'FIND YOUR COLOR PALETTE',
+                        'SHAPING YOUR BIG IDEA',
+                        'READY TO DESIGN'
+                    ];
+                    progressBar.style.animation = 'none';
+                    void progressBar.offsetWidth;
+                    progressBar.style.animation = 'canvaProgress 4.5s linear forwards';
+                    let index = 0;
+                    canvaText.innerText = messages[0];
+                    canvaCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            canvaText.innerText = messages[index];
+                            canvaCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else if (eventType === 'video') {
+                    videoLoader.style.display = 'flex';
+                    const videoText = document.getElementById('video-text');
+                    const videoCaption = document.getElementById('video-caption');
+                    const progressBar = document.getElementById('video-progress-bar');
+                    const messages = [
+                        'SETTING UP THE CAMERA...',
+                        'FOCUSING THE LENS...',
+                        'CAPTURING THE PERFECT MOMENT...',
+                        'YOUR STORY IS READY TO ROLL!'
+                    ];
+                    const captions = [
+                        'EVERY FRAME TELLS A STORY',
+                        'FIND THE PERFECT ANGLE',
+                        'LIGHTS. CAMERA. ACTION.',
+                        'LET YOUR CREATIVITY ROLL'
+                    ];
+                    progressBar.style.animation = 'none';
+                    void progressBar.offsetWidth;
+                    progressBar.style.animation = 'videoProgress 4.5s linear forwards';
+                    let index = 0;
+                    videoText.innerText = messages[0];
+                    videoCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            videoText.innerText = messages[index];
+                            videoCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else {
+                    // Default binary loader for other events.
+                    binaryLoader.style.display = 'flex';
+                    generateBinary();
+                    const binaryText = document.getElementById('binary-text');
+                    const messages = [
+                        'Initializing...',
+                        'Bypassing Firewall...',
+                        'Accessing Data...',
+                        'Redirecting...'
+                    ];
+                    let index = 0;
+                    binaryText.innerText = messages[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) binaryText.innerText = messages[index];
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+                }
             });
         });
     </script>
