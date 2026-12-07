@@ -75,61 +75,14 @@
             100% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 15px currentColor; }
         }
 
-        /* =========================================
-           CODING CHALLENGE TERMINAL LOADER
-           ========================================= */
+        /* Coding event uses the same simple binary loader structure */
         #coding-loader {
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding: 20px;
         }
-        .coding-terminal {
-            width: min(430px, 88vw);
-            border: 1px solid rgba(34, 211, 238, .55);
-            border-radius: 14px;
-            overflow: hidden;
-            background: #07111f;
-            box-shadow: 0 0 35px rgba(6, 182, 212, .18);
-            text-align: left;
-            margin-bottom: 25px;
-            animation: codingFloat 2.5s ease-in-out infinite;
-        }
-        .coding-terminal-head {
-            height: 36px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 0 13px;
-            background: #142235;
-            border-bottom: 1px solid #26364a;
-        }
-        .coding-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-        .coding-dot.red { background: #fb7185; }
-        .coding-dot.yellow { background: #facc15; }
-        .coding-dot.green { background: #4ade80; }
-        .coding-terminal-label { margin-left: auto; color: #94a3b8; font: 11px 'Fira Code', monospace; }
-        .coding-code {
-            padding: 20px 18px 23px;
-            color: #cbd5e1;
-            font: 13px/1.9 'Fira Code', monospace;
-            min-height: 145px;
-        }
-        .coding-line { display: block; white-space: nowrap; }
-        .coding-line .keyword { color: #c084fc; }
-        .coding-line .function { color: #67e8f9; }
-        .coding-line .string { color: #86efac; }
-        .coding-line .comment { color: #64748b; }
-        .coding-cursor { display: inline-block; width: 7px; height: 15px; background: #22d3ee; vertical-align: -3px; animation: codingBlink .8s steps(2, start) infinite; }
-        .coding-loader-title { color: #67e8f9; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; text-align: center; }
-        .coding-caption { margin-top: 12px; color: #94a3b8; font: 12px 'Fira Code', monospace; letter-spacing: 1px; text-align: center; }
-        .coding-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #1e293b; border-radius: 10px; overflow: hidden; }
-        .coding-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #4ade80); box-shadow: 0 0 12px #22d3ee; }
-        @keyframes codingBlink { to { visibility: hidden; } }
-        @keyframes codingFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-        @keyframes codingProgress { to { width: 100%; } }
 
         /* =========================================
            SPEED TYPING: KEYBOARD LOADER
@@ -436,45 +389,32 @@
 
 
         /* =========================================
-           VIDEOGRAPHY / PHOTOGRAPHY CINEMATIC LOADER
+           SURPRISE EVENT MYSTERY LOADER
            ========================================= */
-        #video-loader {
+        #surprise-loader {
             display: none; flex-direction: column; align-items: center;
             justify-content: center; width: 100%; padding: 20px;
         }
-        .video-camera {
-            position: relative; width: 190px; height: 150px; margin-bottom: 25px;
+        .surprise-orb {
+            width: 145px; height: 145px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            animation: videoFloat 2s ease-in-out infinite;
+            position: relative; margin-bottom: 25px;
+            background: radial-gradient(circle at 35% 25%, #fef3c7 0%, #a78bfa 16%, #6d28d9 48%, #111827 75%);
+            border: 2px solid #c4b5fd;
+            box-shadow: 0 0 25px rgba(167,139,250,.65), inset 0 0 25px rgba(255,255,255,.2);
+            animation: surpriseFloat 2s ease-in-out infinite, surpriseGlow 2.5s ease-in-out infinite alternate;
         }
-        .video-camera-body {
-            position: relative; width: 112px; height: 76px; border-radius: 15px;
-            border: 2px solid #38bdf8;
-            background: linear-gradient(145deg, #172554, #111827);
-            box-shadow: 0 0 28px rgba(56,189,248,.3), inset 0 0 18px rgba(56,189,248,.12);
-            display: flex; align-items: center; justify-content: center; z-index: 2;
-        }
-        .video-lens {
-            width: 49px; height: 49px; border-radius: 50%; border: 5px solid #7dd3fc;
-            background: radial-gradient(circle at 35% 30%, #e0f2fe 0 5%, #0ea5e9 12%, #172554 42%, #020617 70%);
-            box-shadow: 0 0 18px rgba(14,165,233,.75), inset 0 0 10px #38bdf8;
-            animation: videoLens 2s ease-in-out infinite;
-        }
-        .video-top { position: absolute; width: 42px; height: 12px; top: 26px; left: 39px; border-radius: 6px 6px 0 0; background: #38bdf8; }
-        .video-reel { position: absolute; top: 15px; width: 34px; height: 34px; border: 3px solid #a78bfa; border-radius: 50%; animation: videoSpin 4s linear infinite; }
-        .video-reel.left { left: 28px; } .video-reel.right { right: 28px; animation-direction: reverse; }
-        .video-reel::before, .video-reel::after { content: ''; position: absolute; background: #a78bfa; border-radius: 50%; width: 7px; height: 7px; }
-        .video-reel::before { top: 5px; left: 5px; } .video-reel::after { bottom: 5px; right: 5px; }
-        .video-flash { position: absolute; color: #facc15; font-size: 23px; animation: videoFlash 1.5s ease-in-out infinite; }
-        .video-flash.one { top: 0; right: 18px; } .video-flash.two { bottom: 0; left: 20px; animation-delay: .7s; color: #67e8f9; }
-        .video-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #172033; border-radius: 10px; overflow: hidden; }
-        .video-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6); box-shadow: 0 0 12px #38bdf8; }
-        .video-caption { margin-top: 12px; color: #7dd3fc; font-family: 'Fira Code', monospace; font-size: .85rem; letter-spacing: 2px; text-align: center; }
-        @keyframes videoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes videoLens { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
-        @keyframes videoSpin { to { transform: rotate(360deg); } }
-        @keyframes videoFlash { 0%,100% { opacity: .35; transform: scale(.75) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(20deg); } }
-        @keyframes videoProgress { to { width: 100%; } }
+        .surprise-orb span { font-family: 'Space Grotesk', sans-serif; font-size: 5rem; font-weight: 800; color: #fff; text-shadow: 0 0 20px #c4b5fd; }
+        .surprise-spark { position: absolute; color: #facc15; font-size: 25px; animation: surpriseSpark 1.5s ease-in-out infinite; }
+        .surprise-spark.one { top: -12px; right: -18px; }
+        .surprise-spark.two { bottom: 4px; left: -22px; animation-delay: .6s; color: #67e8f9; }
+        .surprise-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #172033; border-radius: 10px; overflow: hidden; }
+        .surprise-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #facc15); box-shadow: 0 0 12px #a78bfa; }
+        .surprise-caption { margin-top: 12px; color: #c4b5fd; font-family: 'Fira Code', monospace; font-size: .85rem; letter-spacing: 2px; text-align: center; }
+        @keyframes surpriseFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+        @keyframes surpriseGlow { from { box-shadow: 0 0 18px rgba(167,139,250,.4), inset 0 0 15px rgba(255,255,255,.15); } to { box-shadow: 0 0 40px rgba(34,211,238,.65), inset 0 0 25px rgba(255,255,255,.3); } }
+        @keyframes surpriseSpark { 0%,100% { opacity: .3; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(25deg); } }
+        @keyframes surpriseProgress { to { width: 100%; } }
 
         /* =========================================
            ANIMATED SVG BACKGROUND SCENE
@@ -865,26 +805,10 @@
             <div class="loading-text" id="binary-text">Initializing...</div>
         </div>
 
-        <!-- Coding Challenge Terminal Loader -->
-        <div id="coding-loader">
-            <div class="coding-terminal">
-                <div class="coding-terminal-head">
-                    <span class="coding-dot red"></span>
-                    <span class="coding-dot yellow"></span>
-                    <span class="coding-dot green"></span>
-                    <span class="coding-terminal-label">challenge.py</span>
-                </div>
-                <div class="coding-code">
-                    <span class="coding-line"><span class="comment"># Think. Code. Conquer.</span></span>
-                    <span class="coding-line"><span class="keyword">def</span> <span class="function">solve_challenge</span>():</span>
-                    <span class="coding-line">&nbsp;&nbsp;logic = <span class="string">"ready"</span></span>
-                    <span class="coding-line">&nbsp;&nbsp;<span class="keyword">return</span> logic.upper()</span>
-                    <span class="coding-line"><span class="comment"># Compiling your solution</span> <span class="coding-cursor"></span></span>
-                </div>
-            </div>
-            <div class="coding-loader-title" id="coding-text">INITIALIZING CODE EDITOR...</div>
-            <div class="coding-progress"><div class="coding-progress-bar" id="coding-progress-bar"></div></div>
-            <div class="coding-caption" id="coding-caption">READY. SET. DEBUG.</div>
+        <!-- Coding Challenge: Binary Loader (same structure as the default loader) -->
+        <div id="coding-loader" style="display: none; flex-direction: column; align-items: center; width: 100%;">
+            <div class="binary-grid" id="coding-container"></div>
+            <div class="loading-text" id="coding-text">Initializing...</div>
         </div>
 
         <!-- Speed Typing Keyboard Loader -->
@@ -946,19 +870,16 @@
         </div>
 
 
-        <!-- Videography / Photography Cinematic Loader -->
-        <div id="video-loader">
-            <div class="video-camera">
-                <div class="video-reel left"></div>
-                <div class="video-reel right"></div>
-                <div class="video-top"></div>
-                <div class="video-camera-body"><div class="video-lens"></div></div>
-                <span class="video-flash one">✦</span>
-                <span class="video-flash two">✧</span>
+        <!-- Surprise Event Mystery Loader -->
+        <div id="surprise-loader">
+            <div class="surprise-orb">
+                <span>?</span>
+                <span class="surprise-spark one">✦</span>
+                <span class="surprise-spark two">✧</span>
             </div>
-            <div class="loading-text" id="video-text">SETTING UP THE CAMERA...</div>
-            <div class="video-progress"><div class="video-progress-bar" id="video-progress-bar"></div></div>
-            <div class="video-caption" id="video-caption">EVERY FRAME TELLS A STORY</div>
+            <div class="loading-text" id="surprise-text">UNLOCKING THE MYSTERY...</div>
+            <div class="surprise-progress"><div class="surprise-progress-bar" id="surprise-progress-bar"></div></div>
+            <div class="surprise-caption" id="surprise-caption">EXPECT THE UNEXPECTED</div>
         </div>
 
     </div>
@@ -1072,7 +993,7 @@
                     <div class="event-name">Speed Typing</div>
                     <div class="event-details"><span class="badge">Individual</span><span class="badge">Timed Challenge</span></div>
                     <p class="event-snippet">Test your typing speed and accuracy by typing the given passage within the time limit. Every word and every keystroke counts.</p>
-                    <span class="read-more-btn">Rules & Register ➔</span>
+                    <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
 
@@ -1136,17 +1057,17 @@
                 </div>
             </a>
 
-            <!-- Event 6 -->
-            <a href="event.html?id=video" class="event-card event-link" data-event="video">
+            <!-- Event 6: Surprise Event -->
+            <a href="event.html?id=surprise" class="event-card event-link" data-event="surprise">
                 <div class="event-img-wrapper">
-                    <img src="video.webp" alt="Videography" class="event-image">
+                    <img src="/mystery.webp" alt="Surprise Event" class="event-image" onerror="this.onerror=null;this.src='images/tech.png';">
                     <div class="img-overlay"></div>
                     <div class="neon-line"></div>
                 </div>
                 <div class="event-content">
-                    <div class="event-name">Videography / Photography</div>
-                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
-                    <p class="event-snippet">Capture stunning visuals or a short cinematic video based on a surprise theme revealed on the spot.</p>
+                    <div class="event-name">Surprise Event</div>
+                    <div class="event-details"><span class="badge">Mystery Event</span><span class="badge">Rules Revealed On The Day</span></div>
+                    <p class="event-snippet">A mystery challenge awaits! The event activity, rules, and guidelines will be announced by the coordinators on the event day.</p>
                     <span class="read-more-btn">Read More ➔</span>
                 </div>
             </a>
@@ -1157,9 +1078,8 @@
             <div class="info-card">
                 <h3>General Rules</h3>
                 <ul class="rules-list">
-                    <li>Maximum 3 events per student.</li>
+                    <li>All participants must be registered.</li>
                     <li>Team sizes must strictly match event specs.</li>
-                    <li>Carry your college ID card at all times.</li>
                     <li>Report 15 minutes before your event.</li>
                 </ul>
             </div>
@@ -1219,6 +1139,19 @@
             container.innerHTML = binaryHTML;
         }
 
+        // Generate animated 0s and 1s for the Coding loader.
+        function generateCodingBinary() {
+            const container = document.getElementById('coding-container');
+            if (!container) return;
+            let binaryHTML = '';
+            for (let i = 0; i < 60; i++) {
+                const bit = Math.random() > 0.5 ? '1' : '0';
+                const delay = (Math.random() * 0.5).toFixed(2);
+                binaryHTML += `<span style="animation-delay: -${delay}s">${bit}</span>`;
+            }
+            container.innerHTML = binaryHTML;
+        }
+
         // Show the matching loader when an event card is clicked.
         document.querySelectorAll('.event-link').forEach(link => {
             link.addEventListener('click', function (e) {
@@ -1233,7 +1166,7 @@
                 const freefireLoader = document.getElementById('freefire-loader');
                 const bgmiLoader = document.getElementById('bgmi-loader');
                 const canvaLoader = document.getElementById('canva-loader');
-                const videoLoader = document.getElementById('video-loader');
+                const surpriseLoader = document.getElementById('surprise-loader');
                 const codingLoader = document.getElementById('coding-loader');
 
                 // Show the full-screen loader and hide every individual loader.
@@ -1243,39 +1176,24 @@
                 freefireLoader.style.display = 'none';
                 bgmiLoader.style.display = 'none';
                 canvaLoader.style.display = 'none';
-                videoLoader.style.display = 'none';
+                surpriseLoader.style.display = 'none';
                 codingLoader.style.display = 'none';
 
                 if (eventType === 'tech' || eventType === 'coding') {
                     codingLoader.style.display = 'flex';
+                    generateCodingBinary();
                     const codingText = document.getElementById('coding-text');
-                    const codingCaption = document.getElementById('coding-caption');
-                    const progressBar = document.getElementById('coding-progress-bar');
                     const messages = [
-                        'INITIALIZING CODE EDITOR...',
-                        'ANALYZING THE CHALLENGE...',
-                        'COMPILING YOUR LOGIC...',
-                        'RUNNING FINAL CHECKS...'
+                        'Initializing...',
+                        'Compiling Code...',
+                        'Processing Logic...',
+                        'Loading Coding Challenge...'
                     ];
-                    const captions = [
-                        'READY. SET. DEBUG.',
-                        'EVERY BUG HAS A SOLUTION',
-                        'THINK LIKE A DEVELOPER',
-                        'YOUR CHALLENGE AWAITS'
-                    ];
-                    progressBar.style.animation = 'none';
-                    progressBar.style.width = '0';
-                    void progressBar.offsetWidth;
-                    progressBar.style.animation = 'codingProgress 4.5s linear forwards';
                     let index = 0;
                     codingText.innerText = messages[0];
-                    codingCaption.innerText = captions[0];
                     const interval = setInterval(() => {
                         index++;
-                        if (index < messages.length) {
-                            codingText.innerText = messages[index];
-                            codingCaption.innerText = captions[index];
-                        }
+                        if (index < messages.length) codingText.innerText = messages[index];
                     }, 1200);
                     setTimeout(() => {
                         clearInterval(interval);
@@ -1410,34 +1328,34 @@
                         window.location.href = targetUrl;
                     }, 5000);
 
-                } else if (eventType === 'video') {
-                    videoLoader.style.display = 'flex';
-                    const videoText = document.getElementById('video-text');
-                    const videoCaption = document.getElementById('video-caption');
-                    const progressBar = document.getElementById('video-progress-bar');
+                } else if (eventType === 'surprise') {
+                    surpriseLoader.style.display = 'flex';
+                    const surpriseText = document.getElementById('surprise-text');
+                    const surpriseCaption = document.getElementById('surprise-caption');
+                    const progressBar = document.getElementById('surprise-progress-bar');
                     const messages = [
-                        'SETTING UP THE CAMERA...',
-                        'FOCUSING THE LENS...',
-                        'CAPTURING THE PERFECT MOMENT...',
-                        'YOUR STORY IS READY TO ROLL!'
+                        'UNLOCKING THE MYSTERY...',
+                        'PREPARING THE UNEXPECTED...',
+                        'THE SECRET IS ALMOST OUT...',
+                        'YOUR SURPRISE AWAITS!'
                     ];
                     const captions = [
-                        'EVERY FRAME TELLS A STORY',
-                        'FIND THE PERFECT ANGLE',
-                        'LIGHTS. CAMERA. ACTION.',
-                        'LET YOUR CREATIVITY ROLL'
+                        'EXPECT THE UNEXPECTED',
+                        'A NEW CHALLENGE IS COMING',
+                        'STAY CURIOUS',
+                        'LET THE MYSTERY BEGIN'
                     ];
                     progressBar.style.animation = 'none';
                     void progressBar.offsetWidth;
-                    progressBar.style.animation = 'videoProgress 4.5s linear forwards';
+                    progressBar.style.animation = 'surpriseProgress 4.5s linear forwards';
                     let index = 0;
-                    videoText.innerText = messages[0];
-                    videoCaption.innerText = captions[0];
+                    surpriseText.innerText = messages[0];
+                    surpriseCaption.innerText = captions[0];
                     const interval = setInterval(() => {
                         index++;
                         if (index < messages.length) {
-                            videoText.innerText = messages[index];
-                            videoCaption.innerText = captions[index];
+                            surpriseText.innerText = messages[index];
+                            surpriseCaption.innerText = captions[index];
                         }
                     }, 1200);
                     setTimeout(() => {
