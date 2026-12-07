@@ -46,7 +46,7 @@
             overflow: hidden;
         }
 
-        /* --- Default Binary Loader (For other events) --- */
+        /* --- Default Binary Loader --- */
         .binary-grid {
             display: flex;
             flex-wrap: wrap;
@@ -75,7 +75,6 @@
             100% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 15px currentColor; }
         }
 
-        /* Coding event uses the same simple binary loader structure */
         #coding-loader {
             display: none;
             flex-direction: column;
@@ -182,7 +181,6 @@
             align-items: center;
         }
 
-        /* Shrinking Safe Zone Ring */
         .ff-zone-ring {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -191,7 +189,6 @@
             animation: shrinkZone 2s infinite alternate linear;
         }
 
-        /* Outer Pulsing Ring */
         .ff-outer-ring {
             position: absolute;
             top: -10px; left: -10px; 
@@ -201,7 +198,6 @@
             animation: pulseRing 1.5s infinite alternate;
         }
 
-        /* Crosshair SVG */
         .ff-crosshair-svg {
             width: 100px;
             height: 100px;
@@ -223,25 +219,6 @@
             0% { transform: scale(0.95); }
             100% { transform: scale(1.05); }
         }
-
-        /* Loading Text */
-        .loading-text {
-            font-family: 'Fira Code', monospace;
-            font-size: 1.5rem;
-            color: #fff;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            animation: pulseText 1s infinite alternate;
-            text-align: center;
-            min-height: 40px;
-        }
-
-        @keyframes pulseText {
-            from { opacity: 0.5; text-shadow: none; }
-            to { opacity: 1; text-shadow: 0 0 15px var(--accent-cyan); }
-        }
-
-
 
         /* =========================================
            BGMI BATTLEFIELD LOADER
@@ -335,7 +312,6 @@
         }
         @keyframes bgmiProgress { to { width: 100%; } }
 
-
         /* =========================================
            CANVA LOGO DESIGN CREATIVE LOADER
            ========================================= */
@@ -386,7 +362,6 @@
         @keyframes canvaDraw { from { transform: rotate(-12deg) scale(.92); } to { transform: rotate(12deg) scale(1.08); } }
         @keyframes canvaSpark { 0%,100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
         @keyframes canvaProgress { to { width: 100%; } }
-
 
         /* =========================================
            SURPRISE EVENT MYSTERY LOADER
@@ -805,7 +780,7 @@
             <div class="loading-text" id="binary-text">Initializing...</div>
         </div>
 
-        <!-- Coding Challenge: Binary Loader (same structure as the default loader) -->
+        <!-- Coding Challenge: Binary Loader -->
         <div id="coding-loader" style="display: none; flex-direction: column; align-items: center; width: 100%;">
             <div class="binary-grid" id="coding-container"></div>
             <div class="loading-text" id="coding-text">Initializing...</div>
@@ -842,8 +817,6 @@
             <div class="loading-text" id="freefire-text">Deploying to the island...</div>
         </div>
 
-
-
         <!-- BGMI Battlefield Loader -->
         <div id="bgmi-loader">
             <div class="bgmi-radar">
@@ -856,7 +829,6 @@
             <div class="bgmi-caption" id="bgmi-caption">PREPARING YOUR SQUAD</div>
         </div>
 
-
         <!-- Canva Logo Designing Creative Loader -->
         <div id="canva-loader">
             <div class="canva-artboard">
@@ -868,7 +840,6 @@
             <div class="canva-progress"><div class="canva-progress-bar" id="canva-progress-bar"></div></div>
             <div class="canva-caption" id="canva-caption">UNLEASH YOUR CREATIVITY</div>
         </div>
-
 
         <!-- Surprise Event Mystery Loader -->
         <div id="surprise-loader">
@@ -1127,17 +1098,38 @@
          JAVASCRIPT FOR CUSTOM LOADERS
          ========================================= -->
     <script>
-        
+        // Global variable to store the timeout ID
+        let redirectTimeout;
+
         // Prevent event loaders from appearing when returning to index.html
         window.addEventListener("pageshow", function (event) {
-            const loader = document.getElementById("page-loader");
+            // 1. Clear any active redirect timer
+            if (redirectTimeout) {
+                clearTimeout(redirectTimeout);
+            }
 
-            if (loader) {
-                loader.classList.remove("active", "show");
-                loader.style.display = "none";
-            }    
+            // 2. Hide the main loader screen
+            const loaderScreen = document.getElementById("loading-screen");
+            if (loaderScreen) {
+                loaderScreen.style.display = "none";
+            }
 
-            // Restore normal page scrolling
+            // 3. Hide all specific loaders inside the container
+            const loaders = [
+                'binary-loader', 
+                'speedtyping-loader', 
+                'freefire-loader', 
+                'bgmi-loader', 
+                'canva-loader', 
+                'surprise-loader', 
+                'coding-loader'
+            ];
+            loaders.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+
+            // 4. Restore normal page scrolling
             document.body.style.overflow = "";
         });
 
@@ -1209,7 +1201,7 @@
                         index++;
                         if (index < messages.length) codingText.innerText = messages[index];
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
@@ -1244,7 +1236,7 @@
                             speedtypingCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
@@ -1264,7 +1256,7 @@
                         index++;
                         if (index < messages.length) ffText.innerText = messages[index];
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
@@ -1286,12 +1278,9 @@
                         'EQUIPPING YOUR SQUAD',
                         'MISSION READY'
                     ];
-
-                    // Restart the progress animation each time BGMI is clicked.
                     progressBar.style.animation = 'none';
                     void progressBar.offsetWidth;
                     progressBar.style.animation = 'bgmiProgress 4.5s linear forwards';
-
                     let index = 0;
                     bgmiText.innerText = messages[0];
                     bgmiCaption.innerText = captions[0];
@@ -1302,7 +1291,7 @@
                             bgmiCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
@@ -1337,7 +1326,7 @@
                             canvaCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
@@ -1372,13 +1361,12 @@
                             surpriseCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
 
                 } else {
-                    // Default binary loader for other events.
                     binaryLoader.style.display = 'flex';
                     generateBinary();
                     const binaryText = document.getElementById('binary-text');
@@ -1394,7 +1382,7 @@
                         index++;
                         if (index < messages.length) binaryText.innerText = messages[index];
                     }, 1200);
-                    setTimeout(() => {
+                    redirectTimeout = setTimeout(() => {
                         clearInterval(interval);
                         window.location.href = targetUrl;
                     }, 5000);
