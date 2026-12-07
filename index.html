@@ -1127,6 +1127,20 @@
          JAVASCRIPT FOR CUSTOM LOADERS
          ========================================= -->
     <script>
+        
+        // Prevent event loaders from appearing when returning to index.html
+        window.addEventListener("pageshow", function (event) {
+            const loader = document.getElementById("page-loader");
+
+            if (loader) {
+                loader.classList.remove("active", "show");
+                loader.style.display = "none";
+            }    
+
+            // Restore normal page scrolling
+            document.body.style.overflow = "";
+        });
+
         // Generate the default binary loader for other events.
         function generateBinary() {
             const container = document.getElementById('binary-container');
