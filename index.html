@@ -76,9 +76,65 @@
         }
 
         /* =========================================
-           TREASURE HUNT: ANIMATED TREASURE MAP LOADER
+           CODING CHALLENGE TERMINAL LOADER
            ========================================= */
-        #treasure-loader {
+        #coding-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+        .coding-terminal {
+            width: min(430px, 88vw);
+            border: 1px solid rgba(34, 211, 238, .55);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #07111f;
+            box-shadow: 0 0 35px rgba(6, 182, 212, .18);
+            text-align: left;
+            margin-bottom: 25px;
+            animation: codingFloat 2.5s ease-in-out infinite;
+        }
+        .coding-terminal-head {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 13px;
+            background: #142235;
+            border-bottom: 1px solid #26364a;
+        }
+        .coding-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        .coding-dot.red { background: #fb7185; }
+        .coding-dot.yellow { background: #facc15; }
+        .coding-dot.green { background: #4ade80; }
+        .coding-terminal-label { margin-left: auto; color: #94a3b8; font: 11px 'Fira Code', monospace; }
+        .coding-code {
+            padding: 20px 18px 23px;
+            color: #cbd5e1;
+            font: 13px/1.9 'Fira Code', monospace;
+            min-height: 145px;
+        }
+        .coding-line { display: block; white-space: nowrap; }
+        .coding-line .keyword { color: #c084fc; }
+        .coding-line .function { color: #67e8f9; }
+        .coding-line .string { color: #86efac; }
+        .coding-line .comment { color: #64748b; }
+        .coding-cursor { display: inline-block; width: 7px; height: 15px; background: #22d3ee; vertical-align: -3px; animation: codingBlink .8s steps(2, start) infinite; }
+        .coding-loader-title { color: #67e8f9; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; text-align: center; }
+        .coding-caption { margin-top: 12px; color: #94a3b8; font: 12px 'Fira Code', monospace; letter-spacing: 1px; text-align: center; }
+        .coding-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+        .coding-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #4ade80); box-shadow: 0 0 12px #22d3ee; }
+        @keyframes codingBlink { to { visibility: hidden; } }
+        @keyframes codingFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes codingProgress { to { width: 100%; } }
+
+        /* =========================================
+           SPEED TYPING: KEYBOARD LOADER
+           ========================================= */
+        #speedtyping-loader {
             display: none;
             flex-direction: column;
             align-items: center;
@@ -86,75 +142,45 @@
             width: 100%;
             position: relative;
         }
-        .treasure-scene {
-            width: 220px;
-            height: 180px;
-            position: relative;
-            margin-bottom: 22px;
+        .speedtyping-scene {
+            width: 250px;
+            max-width: 90%;
+            min-height: 135px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
         }
-        .treasure-map {
-            position: absolute;
-            width: 145px;
-            height: 112px;
-            border: 2px solid #d6a85c;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #f8e4ad, #d8ad67);
-            box-shadow: 0 0 24px rgba(245, 183, 76, .25);
-            transform: rotate(-7deg);
-            overflow: hidden;
-            animation: mapDrift 2.5s ease-in-out infinite;
+        .typing-keyboard {
+            display: grid;
+            grid-template-columns: repeat(5, 35px);
+            gap: 7px;
+            padding: 16px;
+            border: 1px solid rgba(6, 182, 212, .65);
+            border-radius: 14px;
+            background: linear-gradient(145deg, #172554, #0f172a);
+            box-shadow: 0 0 28px rgba(6, 182, 212, .22);
+            transform: perspective(400px) rotateX(12deg);
+            animation: keyboardFloat 2s ease-in-out infinite;
         }
-        .treasure-map::before {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border: 1px dashed rgba(112, 67, 20, .65);
+        .typing-key {
+            height: 27px;
             border-radius: 5px;
+            border: 1px solid #155e75;
+            background: #164e63;
+            color: #a5f3fc;
+            font: 700 12px 'Fira Code', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #083344;
+            animation: keyGlow 1.6s ease-in-out infinite alternate;
         }
-        .map-route {
-            position: absolute;
-            left: 26px;
-            top: 23px;
-            width: 78px;
-            height: 56px;
-            border: 3px dashed #8b4513;
-            border-left-color: transparent;
-            border-bottom-color: transparent;
-            border-radius: 50%;
-            transform: rotate(20deg);
-        }
-        .map-x {
-            position: absolute;
-            right: 23px;
-            bottom: 14px;
-            color: #b91c1c;
-            font-size: 32px;
-            line-height: 1;
-            font-weight: 900;
-            text-shadow: 0 0 8px rgba(185, 28, 28, .25);
-            animation: mapXPulse 1s ease-in-out infinite alternate;
-        }
-        .treasure-chest {
-            position: absolute;
-            z-index: 2;
-            bottom: 12px;
-            font-size: 54px;
-            filter: drop-shadow(0 0 13px rgba(251, 191, 36, .5));
-            animation: chestBounce 1.4s ease-in-out infinite;
-        }
-        .treasure-spark {
-            position: absolute;
-            color: #fbbf24;
-            font-size: 22px;
-            animation: treasureSpark 1.5s ease-in-out infinite;
-        }
-        .treasure-spark.one { top: 9px; right: 30px; }
-        .treasure-spark.two { top: 45px; left: 14px; animation-delay: .5s; color: #67e8f9; }
-        .treasure-spark.three { bottom: 12px; right: 22px; animation-delay: .9s; }
-        .treasure-progress {
+        .typing-key:nth-child(3n) { animation-delay: .3s; }
+        .typing-key:nth-child(2n) { animation-delay: .6s; }
+        .typing-key.space { grid-column: span 3; }
+        .speedtyping-progress {
             width: 260px;
             max-width: 85%;
             height: 6px;
@@ -163,26 +189,24 @@
             overflow: hidden;
             background: rgba(255,255,255,.12);
         }
-        #treasure-progress-bar {
+        #speedtyping-progress-bar {
             width: 0;
             height: 100%;
             border-radius: 10px;
-            background: linear-gradient(90deg, #f59e0b, #fde68a, #22d3ee);
-            box-shadow: 0 0 12px rgba(251,191,36,.7);
+            background: linear-gradient(90deg, #06b6d4, #67e8f9, #4ade80);
+            box-shadow: 0 0 12px rgba(6,182,212,.7);
         }
-        .treasure-caption {
+        .speedtyping-caption {
             margin-top: 11px;
-            color: #fcd34d;
+            color: #67e8f9;
             font-family: 'Fira Code', monospace;
             font-size: .8rem;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-align: center;
         }
-        @keyframes mapDrift { 0%,100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-7px) rotate(-3deg); } }
-        @keyframes mapXPulse { from { transform: scale(.9); opacity: .65; } to { transform: scale(1.15); opacity: 1; } }
-        @keyframes chestBounce { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
-        @keyframes treasureSpark { 0%,100% { opacity: .25; transform: scale(.65) rotate(0); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } }
-        @keyframes treasureProgress { to { width: 100%; } }
+        @keyframes keyboardFloat { 0%,100% { transform: perspective(400px) rotateX(12deg) translateY(0); } 50% { transform: perspective(400px) rotateX(12deg) translateY(-6px); } }
+        @keyframes keyGlow { from { background: #164e63; box-shadow: 0 3px 0 #083344; } to { background: #0891b2; box-shadow: 0 0 12px rgba(34,211,238,.55); } }
+        @keyframes speedtypingProgress { to { width: 100%; } }
 
         /* =========================================
            FREE FIRE CROSSHAIR LOADER
@@ -841,21 +865,40 @@
             <div class="loading-text" id="binary-text">Initializing...</div>
         </div>
 
-        <!-- Treasure Hunt Animated Treasure Map Loader -->
-        <div id="treasure-loader">
-            <div class="treasure-scene">
-                <div class="treasure-map">
-                    <div class="map-route"></div>
-                    <div class="map-x">X</div>
+        <!-- Coding Challenge Terminal Loader -->
+        <div id="coding-loader">
+            <div class="coding-terminal">
+                <div class="coding-terminal-head">
+                    <span class="coding-dot red"></span>
+                    <span class="coding-dot yellow"></span>
+                    <span class="coding-dot green"></span>
+                    <span class="coding-terminal-label">challenge.py</span>
                 </div>
-                <span class="treasure-chest">🗝️</span>
-                <span class="treasure-spark one">✦</span>
-                <span class="treasure-spark two">✧</span>
-                <span class="treasure-spark three">✦</span>
+                <div class="coding-code">
+                    <span class="coding-line"><span class="comment"># Think. Code. Conquer.</span></span>
+                    <span class="coding-line"><span class="keyword">def</span> <span class="function">solve_challenge</span>():</span>
+                    <span class="coding-line">&nbsp;&nbsp;logic = <span class="string">"ready"</span></span>
+                    <span class="coding-line">&nbsp;&nbsp;<span class="keyword">return</span> logic.upper()</span>
+                    <span class="coding-line"><span class="comment"># Compiling your solution</span> <span class="coding-cursor"></span></span>
+                </div>
             </div>
-            <div class="loading-text" id="treasure-text">UNFOLDING THE TREASURE MAP...</div>
-            <div class="treasure-progress"><div id="treasure-progress-bar"></div></div>
-            <div class="treasure-caption" id="treasure-caption">FOLLOW THE CLUES • FIND THE TREASURE</div>
+            <div class="coding-loader-title" id="coding-text">INITIALIZING CODE EDITOR...</div>
+            <div class="coding-progress"><div class="coding-progress-bar" id="coding-progress-bar"></div></div>
+            <div class="coding-caption" id="coding-caption">READY. SET. DEBUG.</div>
+        </div>
+
+        <!-- Speed Typing Keyboard Loader -->
+        <div id="speedtyping-loader">
+            <div class="speedtyping-scene">
+                <div class="typing-keyboard" aria-label="Animated keyboard">
+                    <span class="typing-key">A</span><span class="typing-key">S</span><span class="typing-key">D</span><span class="typing-key">F</span><span class="typing-key">J</span>
+                    <span class="typing-key">K</span><span class="typing-key">L</span><span class="typing-key">;</span><span class="typing-key">↵</span><span class="typing-key">⌫</span>
+                    <span class="typing-key space">SPACE</span><span class="typing-key">↵</span>
+                </div>
+            </div>
+            <div class="loading-text" id="speedtyping-text">WARMING UP YOUR FINGERS...</div>
+            <div class="speedtyping-progress"><div id="speedtyping-progress-bar"></div></div>
+            <div class="speedtyping-caption" id="speedtyping-caption">ACCURACY FIRST • SPEED NEXT</div>
         </div>
 
         <!-- Free Fire Crosshair Loader -->
@@ -1018,18 +1061,18 @@
 
         <div class="event-grid">
             
-            <!-- Event 1 -->
-            <a href="event.html?id=treasure" class="event-card event-link" data-event="treasure">
+            <!-- Event 1: Speed Typing -->
+            <a href="event.html?id=speedtyping" class="event-card event-link" data-event="speedtyping">
                 <div class="event-img-wrapper">
-                    <img src="treasure.png" alt="Treasure Hunt" class="event-image">
+                    <img src="speedtype.avif" alt="Speed Typing" class="event-image" onerror="this.onerror=null;this.src='images/tech.png';">
                     <div class="img-overlay"></div>
                     <div class="neon-line"></div>
                 </div>
                 <div class="event-content">
-                    <div class="event-name">Treasure Hunt</div>
-                    <div class="event-details"><span class="badge team">Team</span><span class="badge">Size: 2</span></div>
-                    <p class="event-snippet">Solve riddles, follow cryptic clues, and race across the campus to find the ultimate hidden treasure.</p>
-                    <span class="read-more-btn">Read More ➔</span>
+                    <div class="event-name">Speed Typing</div>
+                    <div class="event-details"><span class="badge">Individual</span><span class="badge">Timed Challenge</span></div>
+                    <p class="event-snippet">Test your typing speed and accuracy by typing the given passage within the time limit. Every word and every keystroke counts.</p>
+                    <span class="read-more-btn">Rules & Register ➔</span>
                 </div>
             </a>
 
@@ -1102,7 +1145,7 @@
                 </div>
                 <div class="event-content">
                     <div class="event-name">Videography / Photography</div>
-                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1 or 2</span></div>
+                    <div class="event-details"><span class="badge">Individual/Team</span><span class="badge">Size: 1-4</span></div>
                     <p class="event-snippet">Capture stunning visuals or a short cinematic video based on a surprise theme revealed on the spot.</p>
                     <span class="read-more-btn">Read More ➔</span>
                 </div>
@@ -1186,49 +1229,87 @@
 
                 const loaderScreen = document.getElementById('loading-screen');
                 const binaryLoader = document.getElementById('binary-loader');
-                const treasureLoader = document.getElementById('treasure-loader');
+                const speedtypingLoader = document.getElementById('speedtyping-loader');
                 const freefireLoader = document.getElementById('freefire-loader');
                 const bgmiLoader = document.getElementById('bgmi-loader');
                 const canvaLoader = document.getElementById('canva-loader');
                 const videoLoader = document.getElementById('video-loader');
+                const codingLoader = document.getElementById('coding-loader');
 
                 // Show the full-screen loader and hide every individual loader.
                 loaderScreen.style.display = 'flex';
                 binaryLoader.style.display = 'none';
-                treasureLoader.style.display = 'none';
+                speedtypingLoader.style.display = 'none';
                 freefireLoader.style.display = 'none';
                 bgmiLoader.style.display = 'none';
                 canvaLoader.style.display = 'none';
                 videoLoader.style.display = 'none';
+                codingLoader.style.display = 'none';
 
-                if (eventType === 'treasure') {
-                    treasureLoader.style.display = 'flex';
-                    const treasureText = document.getElementById('treasure-text');
-                    const treasureCaption = document.getElementById('treasure-caption');
-                    const treasureProgress = document.getElementById('treasure-progress-bar');
+                if (eventType === 'tech' || eventType === 'coding') {
+                    codingLoader.style.display = 'flex';
+                    const codingText = document.getElementById('coding-text');
+                    const codingCaption = document.getElementById('coding-caption');
+                    const progressBar = document.getElementById('coding-progress-bar');
                     const messages = [
-                        'UNFOLDING THE TREASURE MAP...',
-                        'SEARCHING FOR HIDDEN CLUES...',
-                        'FOLLOWING THE SECRET ROUTE...',
-                        'X MARKS THE SPOT!'
+                        'INITIALIZING CODE EDITOR...',
+                        'ANALYZING THE CHALLENGE...',
+                        'COMPILING YOUR LOGIC...',
+                        'RUNNING FINAL CHECKS...'
                     ];
                     const captions = [
-                        'YOUR ADVENTURE BEGINS',
-                        'EVERY CLUE MATTERS',
-                        'THE TREASURE IS NEAR',
-                        'READY, EXPLORER?'
+                        'READY. SET. DEBUG.',
+                        'EVERY BUG HAS A SOLUTION',
+                        'THINK LIKE A DEVELOPER',
+                        'YOUR CHALLENGE AWAITS'
                     ];
-                    treasureProgress.style.animation = 'none';
-                    void treasureProgress.offsetWidth;
-                    treasureProgress.style.animation = 'treasureProgress 4.5s linear forwards';
+                    progressBar.style.animation = 'none';
+                    progressBar.style.width = '0';
+                    void progressBar.offsetWidth;
+                    progressBar.style.animation = 'codingProgress 4.5s linear forwards';
                     let index = 0;
-                    treasureText.innerText = messages[0];
-                    treasureCaption.innerText = captions[0];
+                    codingText.innerText = messages[0];
+                    codingCaption.innerText = captions[0];
                     const interval = setInterval(() => {
                         index++;
                         if (index < messages.length) {
-                            treasureText.innerText = messages[index];
-                            treasureCaption.innerText = captions[index];
+                            codingText.innerText = messages[index];
+                            codingCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    setTimeout(() => {
+                        clearInterval(interval);
+                        window.location.href = targetUrl;
+                    }, 5000);
+
+                } else if (eventType === 'speedtyping') {
+                    speedtypingLoader.style.display = 'flex';
+                    const speedtypingText = document.getElementById('speedtyping-text');
+                    const speedtypingCaption = document.getElementById('speedtyping-caption');
+                    const speedtypingProgress = document.getElementById('speedtyping-progress-bar');
+                    const messages = [
+                        'WARMING UP YOUR FINGERS...',
+                        'LOADING THE PASSAGE...',
+                        'CALIBRATING ACCURACY...',
+                        'GET READY TO TYPE!'
+                    ];
+                    const captions = [
+                        'ACCURACY FIRST • SPEED NEXT',
+                        'KEEP YOUR EYES ON THE TEXT',
+                        'EVERY CORRECT WORD COUNTS',
+                        'YOUR TYPING CHALLENGE AWAITS'
+                    ];
+                    speedtypingProgress.style.animation = 'none';
+                    void speedtypingProgress.offsetWidth;
+                    speedtypingProgress.style.animation = 'speedtypingProgress 4.5s linear forwards';
+                    let index = 0;
+                    speedtypingText.innerText = messages[0];
+                    speedtypingCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            speedtypingText.innerText = messages[index];
+                            speedtypingCaption.innerText = captions[index];
                         }
                     }, 1200);
                     setTimeout(() => {
