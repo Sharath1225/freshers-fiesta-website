@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCA Freshers' Fiesta 2026 | Event Registration</title>
+    <title>MCA OXYTECH 2026 | Event Registration</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     
@@ -19,7 +19,7 @@
             --border: #334155;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -36,7 +36,9 @@
         #loading-screen {
             position: fixed;
             top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            width: 100vw; 
+            height: 100vh;
+            height: 100dvh; /* Fixes mobile address bar issue */
             background-color: #050810;
             z-index: 99999;
             display: none; 
@@ -83,9 +85,7 @@
             width: 100%;
         }
 
-        /* =========================================
-           SPEED TYPING: KEYBOARD LOADER
-           ========================================= */
+        /* --- SPEED TYPING LOADER --- */
         #speedtyping-loader {
             display: none;
             flex-direction: column;
@@ -160,9 +160,7 @@
         @keyframes keyGlow { from { background: #164e63; box-shadow: 0 3px 0 #083344; } to { background: #0891b2; box-shadow: 0 0 12px rgba(34,211,238,.55); } }
         @keyframes speedtypingProgress { to { width: 100%; } }
 
-        /* =========================================
-           FREE FIRE CROSSHAIR LOADER
-           ========================================= */
+        /* --- FREE FIRE LOADER --- */
         #freefire-loader {
             display: none;
             flex-direction: column;
@@ -170,7 +168,6 @@
             justify-content: center;
             width: 100%;
         }
-
         .ff-container {
             position: relative;
             width: 150px;
@@ -180,7 +177,6 @@
             justify-content: center;
             align-items: center;
         }
-
         .ff-zone-ring {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -188,7 +184,6 @@
             border: 2px dashed var(--accent-red);
             animation: shrinkZone 2s infinite alternate linear;
         }
-
         .ff-outer-ring {
             position: absolute;
             top: -10px; left: -10px; 
@@ -197,32 +192,17 @@
             border: 1px solid rgba(6, 182, 212, 0.3);
             animation: pulseRing 1.5s infinite alternate;
         }
-
         .ff-crosshair-svg {
             width: 100px;
             height: 100px;
             filter: drop-shadow(0 0 10px var(--accent-cyan));
             animation: pulseCrosshair 1s infinite alternate;
         }
+        @keyframes shrinkZone { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(0.6); opacity: 1; box-shadow: 0 0 20px rgba(244, 63, 94, 0.4); } }
+        @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.1; } 100% { transform: scale(1.1); opacity: 0.5; } }
+        @keyframes pulseCrosshair { 0% { transform: scale(0.95); } 100% { transform: scale(1.05); } }
 
-        @keyframes shrinkZone {
-            0% { transform: scale(1); opacity: 0.3; }
-            100% { transform: scale(0.6); opacity: 1; box-shadow: 0 0 20px rgba(244, 63, 94, 0.4); }
-        }
-
-        @keyframes pulseRing {
-            0% { transform: scale(1); opacity: 0.1; }
-            100% { transform: scale(1.1); opacity: 0.5; }
-        }
-
-        @keyframes pulseCrosshair {
-            0% { transform: scale(0.95); }
-            100% { transform: scale(1.05); }
-        }
-
-        /* =========================================
-           BGMI BATTLEFIELD LOADER
-           ========================================= */
+        /* --- BGMI LOADER --- */
         #bgmi-loader {
             display: none;
             flex-direction: column;
@@ -231,7 +211,6 @@
             width: 100%;
             padding: 20px;
         }
-
         .bgmi-radar {
             position: relative;
             width: 170px;
@@ -243,11 +222,9 @@
             align-items: center;
             justify-content: center;
             background: radial-gradient(circle, #102b42 0%, #050810 75%);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25),
-                        inset 0 0 25px rgba(56, 189, 248, 0.15);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), inset 0 0 25px rgba(56, 189, 248, 0.15);
             overflow: hidden;
         }
-
         .bgmi-radar::before {
             content: '';
             position: absolute;
@@ -256,7 +233,6 @@
             border-radius: 50%;
             animation: bgmiRotate 8s linear infinite;
         }
-
         .bgmi-radar::after {
             content: '';
             position: absolute;
@@ -268,53 +244,16 @@
             background: linear-gradient(45deg, transparent 45%, rgba(56, 189, 248, 0.65) 100%);
             animation: bgmiSweep 2s linear infinite;
         }
-
-        .bgmi-crosshair {
-            z-index: 2;
-            font-size: 65px;
-            color: #facc15;
-            text-shadow: 0 0 15px #facc15;
-            animation: bgmiPulse 1s ease-in-out infinite alternate;
-        }
-
-        .bgmi-progress {
-            width: 260px;
-            max-width: 85%;
-            height: 6px;
-            background: #1e293b;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 22px;
-            border: 1px solid #334155;
-        }
-
-        .bgmi-progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #38bdf8, #facc15);
-            box-shadow: 0 0 12px #38bdf8;
-        }
-
-        .bgmi-caption {
-            margin-top: 12px;
-            color: #94a3b8;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-align: center;
-        }
-
+        .bgmi-crosshair { z-index: 2; font-size: 65px; color: #facc15; text-shadow: 0 0 15px #facc15; animation: bgmiPulse 1s ease-in-out infinite alternate; }
+        .bgmi-progress { width: 260px; max-width: 85%; height: 6px; background: #1e293b; border-radius: 10px; overflow: hidden; margin-top: 22px; border: 1px solid #334155; }
+        .bgmi-progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #facc15); box-shadow: 0 0 12px #38bdf8; }
+        .bgmi-caption { margin-top: 12px; color: #94a3b8; font-family: 'Fira Code', monospace; font-size: 0.85rem; letter-spacing: 2px; text-align: center; }
         @keyframes bgmiRotate { to { transform: rotate(360deg); } }
         @keyframes bgmiSweep { to { transform: rotate(360deg); } }
-        @keyframes bgmiPulse {
-            from { transform: scale(0.9); opacity: 0.7; }
-            to { transform: scale(1.1); opacity: 1; }
-        }
+        @keyframes bgmiPulse { from { transform: scale(0.9); opacity: 0.7; } to { transform: scale(1.1); opacity: 1; } }
         @keyframes bgmiProgress { to { width: 100%; } }
 
-        /* =========================================
-           CANVA LOGO DESIGN CREATIVE LOADER
-           ========================================= */
+        /* --- CANVA LOADER --- */
         #canva-loader {
             display: none;
             flex-direction: column;
@@ -363,20 +302,52 @@
         @keyframes canvaSpark { 0%,100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
         @keyframes canvaProgress { to { width: 100%; } }
 
-        /* =========================================
-           SURPRISE EVENT MYSTERY LOADER
-           ========================================= */
+        /* --- CHESS LOADER --- */
+        #chess-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+        .chess-board {
+            width: 140px; height: 140px;
+            background-image:
+                linear-gradient(45deg, #334155 25%, transparent 25%, transparent 75%, #334155 75%, #334155),
+                linear-gradient(45deg, #334155 25%, transparent 25%, transparent 75%, #334155 75%, #334155);
+            background-size: 35px 35px;
+            background-position: 0 0, 17.5px 17.5px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .chess-board::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            animation: chessScan 2s linear infinite;
+        }
+        .chess-piece { font-size: 4.5rem; color: var(--accent-red); text-shadow: 0 0 20px var(--accent-red); animation: floatPiece 2s ease-in-out infinite alternate; z-index: 2; }
+        .chess-progress { width: 260px; max-width: 85%; height: 6px; margin-top: 20px; background: #172033; border-radius: 10px; overflow: hidden; }
+        .chess-progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-red)); box-shadow: 0 0 12px var(--accent-cyan); }
+        .chess-caption { margin-top: 12px; color: var(--text-muted); font-family: 'Fira Code', monospace; font-size: .85rem; letter-spacing: 2px; text-align: center; }
+        @keyframes chessScan { 100% { left: 200%; } }
+        @keyframes floatPiece { from { transform: translateY(5px) scale(0.95); } to { transform: translateY(-5px) scale(1.05); } }
+        @keyframes chessProgress { to { width: 100%; } }
+
+        /* --- SURPRISE LOADER --- */
         #surprise-loader {
-            display: none; flex-direction: column; align-items: center;
-            justify-content: center; width: 100%; padding: 20px;
+            display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 20px;
         }
         .surprise-orb {
-            width: 145px; height: 145px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            position: relative; margin-bottom: 25px;
-            background: radial-gradient(circle at 35% 25%, #fef3c7 0%, #a78bfa 16%, #6d28d9 48%, #111827 75%);
-            border: 2px solid #c4b5fd;
-            box-shadow: 0 0 25px rgba(167,139,250,.65), inset 0 0 25px rgba(255,255,255,.2);
+            width: 145px; height: 145px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            position: relative; margin-bottom: 25px; background: radial-gradient(circle at 35% 25%, #fef3c7 0%, #a78bfa 16%, #6d28d9 48%, #111827 75%);
+            border: 2px solid #c4b5fd; box-shadow: 0 0 25px rgba(167,139,250,.65), inset 0 0 25px rgba(255,255,255,.2);
             animation: surpriseFloat 2s ease-in-out infinite, surpriseGlow 2.5s ease-in-out infinite alternate;
         }
         .surprise-orb span { font-family: 'Space Grotesk', sans-serif; font-size: 5rem; font-weight: 800; color: #fff; text-shadow: 0 0 20px #c4b5fd; }
@@ -432,9 +403,7 @@
         /* --- TOP NAVIGATION BAR --- */
         .top-navbar {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+            top: 0; left: 0; width: 100%;
             padding: 15px 30px;
             display: flex;
             justify-content: space-between;
@@ -484,8 +453,7 @@
         }
 
         .hero-logo-container {
-            width: 120px;
-            height: 120px;
+            width: 120px; height: 120px;
             margin: 0 auto 20px; 
             position: relative;
             display: flex;
@@ -698,6 +666,7 @@
         .read-more-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 5px;
             background: rgba(6, 182, 212, 0.1);
             color: var(--accent-cyan);
@@ -710,6 +679,7 @@
             letter-spacing: 1px;
             transition: all 0.3s ease;
             margin-top: auto;
+            width: 100%;
         }
 
         .event-card:hover .read-more-btn {
@@ -738,32 +708,98 @@
 
         footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
 
-        /* --- MOBILE OPTIMIZATIONS --- */
+        /* =========================================
+           MOBILE OPTIMIZATIONS (NEAT ADAPTIVE)
+           ========================================= */
         @media (max-width: 768px) {
-            .hero { padding: 100px 15px 30px; }
-            .event-title { font-size: 2.6rem; line-height: 1.2; }
-            .meta-box { flex-direction: column; gap: 12px; width: 100%; padding: 20px; border-radius: 16px; }
-            .meta-item { justify-content: center; font-size: 0.95rem; }
-            .hero-logo-container { width: 90px; height: 90px; }
+            /* Navbar */
+            .top-navbar { padding: 10px 15px; }
+            .nav-brand { font-size: 1rem; }
+            .nav-contact-btn { padding: 6px 15px; font-size: 0.85rem; }
+            
+            /* Hero Section */
+            .hero { padding: 90px 15px 30px; }
+            .college-name { font-size: 0.85rem; }
+            .hero-logo-container { width: 90px; height: 90px; margin-bottom: 15px; }
             .hero-logo-container::before { width: 110px; height: 110px; }
             .hero-logo-container::after { width: 125px; height: 125px; }
             .hero-logo-container img { width: 80px; height: 80px; }
+            
+            .dept-name { font-size: 0.95rem; margin-bottom: 15px; }
+            .event-title { font-size: 2.5rem; margin-bottom: 10px; }
+            .tagline { font-size: 0.95rem; margin-bottom: 25px; }
+            
+            /* Meta Box */
+            .meta-box { flex-direction: column; gap: 10px; width: 100%; padding: 15px; border-radius: 12px; }
+            .meta-item { justify-content: center; font-size: 0.9rem; }
+
+            /* Event Grid & Cards */
+            .section-title { font-size: 1.5rem; }
+            .section-subtitle { font-size: 0.85rem; margin-bottom: 30px; }
             .event-grid { grid-template-columns: 1fr; gap: 20px; }
-            .event-card:hover { transform: translateY(-5px); }
+            
+            .event-card:hover { 
+                transform: translateY(-5px); 
+                box-shadow: 0 8px 20px rgba(6, 182, 212, 0.15);
+            }
             .event-card:hover .event-img-wrapper::after { display: none; }
             .event-card:hover .event-image { transform: none; }
-            .register-btn { width: 100%; padding: 16px 20px; text-align: center; }
+            
+            .event-img-wrapper { height: 150px; }
+            .event-content { padding: 20px 15px; }
+            .event-name { font-size: 1.2rem; }
+            .event-snippet { font-size: 0.9rem; }
+            
+            /* Make Read More button larger for touch */
+            .read-more-btn { padding: 12px; border-radius: 8px; font-size: 0.9rem; }
+
+            /* CTA & Info Grids */
+            .cta-section { padding: 30px 15px; }
+            .register-btn { width: 100%; padding: 15px; font-size: 1rem; text-align: center; }
+            
             .info-grid { grid-template-columns: 1fr; gap: 15px; }
             .info-card { padding: 20px; }
+            
             .contact-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-            .contact-item .phone a { width: 100%; justify-content: flex-start; }
-            .top-navbar { padding: 12px 15px; }
-            .nav-brand { font-size: 1rem; }
-            .nav-contact-btn { padding: 6px 15px; font-size: 0.85rem; }
+            .contact-item .phone a { width: 100%; justify-content: flex-start; background: rgba(6, 182, 212, 0.05); padding: 10px; border-radius: 6px; }
+
+            /* Background */
             .bg-scene svg { width: 300%; height: 300%; top: -100%; left: -100%; }
-            .binary-grid span { font-size: 1.5rem; }
-            .loading-text { font-size: 1.2rem; }
-            .compass-container, .ff-container { width: 120px; height: 120px; }
+            
+            /* Loaders Scale Down */
+            .binary-grid { gap: 8px; }
+            .binary-grid span { font-size: 1.2rem; }
+            .loading-text { font-size: 1.1rem; }
+            
+            .speedtyping-scene { min-height: 110px; margin-bottom: 10px; }
+            .typing-keyboard { grid-template-columns: repeat(5, 30px); gap: 5px; padding: 12px; }
+            .typing-key { height: 24px; font-size: 10px; }
+            
+            .ff-container { width: 120px; height: 120px; margin-bottom: 20px; }
+            .ff-crosshair-svg { width: 80px; height: 80px; }
+            
+            .bgmi-radar { width: 140px; height: 140px; margin-bottom: 25px; }
+            .bgmi-crosshair { font-size: 50px; }
+            
+            .canva-artboard { width: 140px; height: 140px; margin-bottom: 20px; }
+            .canva-artboard::before { width: 100px; height: 100px; }
+            .canva-artboard::after { width: 75px; height: 75px; }
+            .canva-pencil { font-size: 50px; }
+            
+            .chess-board { width: 120px; height: 120px; background-size: 30px 30px; background-position: 0 0, 15px 15px; margin-bottom: 20px; }
+            .chess-piece { font-size: 3.5rem; }
+            
+            .surprise-orb { width: 120px; height: 120px; margin-bottom: 20px; }
+            .surprise-orb span { font-size: 4rem; }
+            .surprise-spark { font-size: 18px; }
+            
+            .speedtyping-progress, .bgmi-progress, .canva-progress, .chess-progress, .surprise-progress { width: 200px; }
+        }
+        
+        /* Very Small Phones */
+        @media (max-width: 380px) {
+            .event-title { font-size: 2rem; }
+            .hero { padding-top: 80px; }
         }
     </style>
 </head>
@@ -774,19 +810,16 @@
          ========================================= -->
     <div id="loading-screen">
         
-        <!-- Default Binary Loader -->
         <div id="binary-loader" style="display: none; flex-direction: column; align-items: center; width: 100%;">
             <div class="binary-grid" id="binary-container"></div>
             <div class="loading-text" id="binary-text">Initializing...</div>
         </div>
 
-        <!-- Coding Challenge: Binary Loader -->
         <div id="coding-loader" style="display: none; flex-direction: column; align-items: center; width: 100%;">
             <div class="binary-grid" id="coding-container"></div>
             <div class="loading-text" id="coding-text">Initializing...</div>
         </div>
 
-        <!-- Speed Typing Keyboard Loader -->
         <div id="speedtyping-loader">
             <div class="speedtyping-scene">
                 <div class="typing-keyboard" aria-label="Animated keyboard">
@@ -800,7 +833,6 @@
             <div class="speedtyping-caption" id="speedtyping-caption">ACCURACY FIRST • SPEED NEXT</div>
         </div>
 
-        <!-- Free Fire Crosshair Loader -->
         <div id="freefire-loader">
             <div class="ff-container">
                 <div class="ff-outer-ring"></div>
@@ -817,7 +849,6 @@
             <div class="loading-text" id="freefire-text">Deploying to the island...</div>
         </div>
 
-        <!-- BGMI Battlefield Loader -->
         <div id="bgmi-loader">
             <div class="bgmi-radar">
                 <div class="bgmi-crosshair">⌖</div>
@@ -829,7 +860,6 @@
             <div class="bgmi-caption" id="bgmi-caption">PREPARING YOUR SQUAD</div>
         </div>
 
-        <!-- Canva Logo Designing Creative Loader -->
         <div id="canva-loader">
             <div class="canva-artboard">
                 <div class="canva-pencil">✎</div>
@@ -841,7 +871,15 @@
             <div class="canva-caption" id="canva-caption">UNLEASH YOUR CREATIVITY</div>
         </div>
 
-        <!-- Surprise Event Mystery Loader -->
+        <div id="chess-loader">
+            <div class="chess-board">
+                <span class="chess-piece">♞</span>
+            </div>
+            <div class="loading-text" id="chess-text">CALCULATING OPENINGS...</div>
+            <div class="chess-progress"><div class="chess-progress-bar" id="chess-progress-bar"></div></div>
+            <div class="chess-caption" id="chess-caption">STRATEGY IS KEY</div>
+        </div>
+
         <div id="surprise-loader">
             <div class="surprise-orb">
                 <span>?</span>
@@ -855,9 +893,7 @@
 
     </div>
 
-    <!-- =========================================
-         ANIMATED SVG BACKGROUND SCENE
-         ========================================= -->
+    <!-- BACKGROUND SCENE -->
     <div class="bg-scene">
         <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -918,22 +954,22 @@
 
     <!-- TOP NAVIGATION -->
     <nav class="top-navbar">
-        <div class="nav-brand">Freshers' Fiesta 2026</div>
+        <div class="nav-brand">OXYTECH 2026</div>
         <a href="#contact-section" class="nav-contact-btn">Contact Us</a>
     </nav>
 
     <header class="hero">
-        <div class="college-name">The Oxford College of Engineering</div>
+        <div class="college-name">The Oxford College of Engineering Bengaluru</div>
         
         <div class="hero-logo-container">
-            <img src="logo.png" alt="College Logo">
+            <img src="images/logo.png" alt="College Logo">
         </div>
 
         <div class="dept-name">Department of Master of Computer Applications</div>
         
-        <h1 class="event-title">Freshers' Fiesta</h1>
+        <h1 class="event-title">OXYTECH 2026</h1>
         
-        <p class="tagline">New Faces | New Stories | Same Vibes!</p>
+        <p class="tagline">CODE | QUIZ | TYPE | DEBUG | CONQUER</p>
 
         <div class="meta-box">
             <div class="meta-item">
@@ -942,7 +978,7 @@
             </div>
             <div class="meta-item">
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                Oxford College Campus
+                The Oxford College of Engineering
             </div>
         </div>
     </header>
@@ -1028,7 +1064,22 @@
                 </div>
             </a>
 
-            <!-- Event 6: Surprise Event -->
+            <!-- Event 6: Chess -->
+            <a href="event.html?id=chess" class="event-card event-link" data-event="chess">
+                <div class="event-img-wrapper">
+                    <img src="chess.avif" alt="Chess" class="event-image" onerror="this.onerror=null;this.src='images/tech.png';">
+                    <div class="img-overlay"></div>
+                    <div class="neon-line"></div>
+                </div>
+                <div class="event-content">
+                    <div class="event-name">Chess Arena</div>
+                    <div class="event-details"><span class="badge">Individual</span><span class="badge">Strategy</span></div>
+                    <p class="event-snippet">Outsmart your opponent in the ultimate game of strategy. Rules and format will be announced on the spot.</p>
+                    <span class="read-more-btn">Read More ➔</span>
+                </div>
+            </a>
+
+            <!-- Event 7: Surprise Event -->
             <a href="event.html?id=surprise" class="event-card event-link" data-event="surprise">
                 <div class="event-img-wrapper">
                     <img src="mysterya.jpg" alt="Surprise Event" class="event-image" onerror="this.onerror=null;this.src='images/tech.png';">
@@ -1092,48 +1143,32 @@
         </div>
     </div>
 
-    <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering</footer>
+    <footer>&copy; 2026 Department of MCA | The Oxford College of Engineering Bengaluru</footer>
 
     <!-- =========================================
          JAVASCRIPT FOR CUSTOM LOADERS
          ========================================= -->
     <script>
-        // Global variable to store the timeout ID
         let redirectTimeout;
 
-        // Prevent event loaders from appearing when returning to index.html
         window.addEventListener("pageshow", function (event) {
-            // 1. Clear any active redirect timer
-            if (redirectTimeout) {
-                clearTimeout(redirectTimeout);
-            }
-
-            // 2. Hide the main loader screen
+            if (redirectTimeout) clearTimeout(redirectTimeout);
             const loaderScreen = document.getElementById("loading-screen");
-            if (loaderScreen) {
-                loaderScreen.style.display = "none";
-            }
+            if (loaderScreen) loaderScreen.style.display = "none";
 
-            // 3. Hide all specific loaders inside the container
             const loaders = [
-                'binary-loader', 
-                'speedtyping-loader', 
-                'freefire-loader', 
-                'bgmi-loader', 
-                'canva-loader', 
-                'surprise-loader', 
-                'coding-loader'
+                'binary-loader', 'speedtyping-loader', 'freefire-loader', 
+                'bgmi-loader', 'canva-loader', 'surprise-loader', 
+                'coding-loader', 'chess-loader'
             ];
             loaders.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.style.display = 'none';
             });
 
-            // 4. Restore normal page scrolling
             document.body.style.overflow = "";
         });
 
-        // Generate the default binary loader for other events.
         function generateBinary() {
             const container = document.getElementById('binary-container');
             let binaryHTML = '';
@@ -1145,7 +1180,6 @@
             container.innerHTML = binaryHTML;
         }
 
-        // Generate animated 0s and 1s for the Coding loader.
         function generateCodingBinary() {
             const container = document.getElementById('coding-container');
             if (!container) return;
@@ -1158,7 +1192,6 @@
             container.innerHTML = binaryHTML;
         }
 
-        // Show the matching loader when an event card is clicked.
         document.querySelectorAll('.event-link').forEach(link => {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1174,8 +1207,8 @@
                 const canvaLoader = document.getElementById('canva-loader');
                 const surpriseLoader = document.getElementById('surprise-loader');
                 const codingLoader = document.getElementById('coding-loader');
+                const chessLoader = document.getElementById('chess-loader');
 
-                // Show the full-screen loader and hide every individual loader.
                 loaderScreen.style.display = 'flex';
                 binaryLoader.style.display = 'none';
                 speedtypingLoader.style.display = 'none';
@@ -1184,45 +1217,28 @@
                 canvaLoader.style.display = 'none';
                 surpriseLoader.style.display = 'none';
                 codingLoader.style.display = 'none';
+                chessLoader.style.display = 'none';
 
                 if (eventType === 'tech' || eventType === 'coding') {
                     codingLoader.style.display = 'flex';
                     generateCodingBinary();
                     const codingText = document.getElementById('coding-text');
-                    const messages = [
-                        'Initializing...',
-                        'Compiling Code...',
-                        'Processing Logic...',
-                        'Loading Coding Challenge...'
-                    ];
+                    const messages = ['Initializing...', 'Compiling Code...', 'Processing Logic...', 'Loading Coding Challenge...'];
                     let index = 0;
                     codingText.innerText = messages[0];
                     const interval = setInterval(() => {
                         index++;
                         if (index < messages.length) codingText.innerText = messages[index];
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else if (eventType === 'speedtyping') {
                     speedtypingLoader.style.display = 'flex';
                     const speedtypingText = document.getElementById('speedtyping-text');
                     const speedtypingCaption = document.getElementById('speedtyping-caption');
                     const speedtypingProgress = document.getElementById('speedtyping-progress-bar');
-                    const messages = [
-                        'WARMING UP YOUR FINGERS...',
-                        'LOADING THE PASSAGE...',
-                        'CALIBRATING ACCURACY...',
-                        'GET READY TO TYPE!'
-                    ];
-                    const captions = [
-                        'ACCURACY FIRST • SPEED NEXT',
-                        'KEEP YOUR EYES ON THE TEXT',
-                        'EVERY CORRECT WORD COUNTS',
-                        'YOUR TYPING CHALLENGE AWAITS'
-                    ];
+                    const messages = ['WARMING UP YOUR FINGERS...', 'LOADING THE PASSAGE...', 'CALIBRATING ACCURACY...', 'GET READY TO TYPE!'];
+                    const captions = ['ACCURACY FIRST • SPEED NEXT', 'KEEP YOUR EYES ON THE TEXT', 'EVERY CORRECT WORD COUNTS', 'YOUR TYPING CHALLENGE AWAITS'];
                     speedtypingProgress.style.animation = 'none';
                     void speedtypingProgress.offsetWidth;
                     speedtypingProgress.style.animation = 'speedtypingProgress 4.5s linear forwards';
@@ -1236,48 +1252,27 @@
                             speedtypingCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else if (eventType === 'freefire') {
                     freefireLoader.style.display = 'flex';
                     const ffText = document.getElementById('freefire-text');
-                    const messages = [
-                        'Deploying to the island...',
-                        'Searching for loot...',
-                        'Zone is shrinking...',
-                        'Booyah!'
-                    ];
+                    const messages = ['Deploying to the island...', 'Searching for loot...', 'Zone is shrinking...', 'Booyah!'];
                     let index = 0;
                     ffText.innerText = messages[0];
                     const interval = setInterval(() => {
                         index++;
                         if (index < messages.length) ffText.innerText = messages[index];
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else if (eventType === 'bgmi') {
                     bgmiLoader.style.display = 'flex';
                     const bgmiText = document.getElementById('bgmi-text');
                     const bgmiCaption = document.getElementById('bgmi-caption');
                     const progressBar = document.getElementById('bgmi-progress-bar');
-                    const messages = [
-                        'ENTERING BATTLEGROUNDS...',
-                        'SCANNING THE BATTLE ZONE...',
-                        'PREPARING YOUR SQUAD...',
-                        'READY FOR BATTLE!'
-                    ];
-                    const captions = [
-                        'INITIALIZING MISSION',
-                        'LOCATING SAFE ZONE',
-                        'EQUIPPING YOUR SQUAD',
-                        'MISSION READY'
-                    ];
+                    const messages = ['ENTERING BATTLEGROUNDS...', 'SCANNING THE BATTLE ZONE...', 'PREPARING YOUR SQUAD...', 'READY FOR BATTLE!'];
+                    const captions = ['INITIALIZING MISSION', 'LOCATING SAFE ZONE', 'EQUIPPING YOUR SQUAD', 'MISSION READY'];
                     progressBar.style.animation = 'none';
                     void progressBar.offsetWidth;
                     progressBar.style.animation = 'bgmiProgress 4.5s linear forwards';
@@ -1291,28 +1286,15 @@
                             bgmiCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else if (eventType === 'canva') {
                     canvaLoader.style.display = 'flex';
                     const canvaText = document.getElementById('canva-text');
                     const canvaCaption = document.getElementById('canva-caption');
                     const progressBar = document.getElementById('canva-progress-bar');
-                    const messages = [
-                        'SETTING UP YOUR ARTBOARD...',
-                        'EXPLORING COLORS AND SHAPES...',
-                        'CRAFTING YOUR LOGO CONCEPT...',
-                        'YOUR CREATIVE SPACE IS READY!'
-                    ];
-                    const captions = [
-                        'UNLEASH YOUR CREATIVITY',
-                        'FIND YOUR COLOR PALETTE',
-                        'SHAPING YOUR BIG IDEA',
-                        'READY TO DESIGN'
-                    ];
+                    const messages = ['SETTING UP YOUR ARTBOARD...', 'EXPLORING COLORS AND SHAPES...', 'CRAFTING YOUR LOGO CONCEPT...', 'YOUR CREATIVE SPACE IS READY!'];
+                    const captions = ['UNLEASH YOUR CREATIVITY', 'FIND YOUR COLOR PALETTE', 'SHAPING YOUR BIG IDEA', 'READY TO DESIGN'];
                     progressBar.style.animation = 'none';
                     void progressBar.offsetWidth;
                     progressBar.style.animation = 'canvaProgress 4.5s linear forwards';
@@ -1326,28 +1308,37 @@
                             canvaCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
+
+                } else if (eventType === 'chess') {
+                    chessLoader.style.display = 'flex';
+                    const chessText = document.getElementById('chess-text');
+                    const chessCaption = document.getElementById('chess-caption');
+                    const progressBar = document.getElementById('chess-progress-bar');
+                    const messages = ['CALCULATING OPENINGS...', 'ANALYZING THE BOARD...', 'PREDICTING MOVES...', 'YOUR TURN!'];
+                    const captions = ['STRATEGY IS KEY', 'PROTECT YOUR KING', 'THINK TWO STEPS AHEAD', 'GAME ON'];
+                    progressBar.style.animation = 'none';
+                    void progressBar.offsetWidth;
+                    progressBar.style.animation = 'chessProgress 4.5s linear forwards';
+                    let index = 0;
+                    chessText.innerText = messages[0];
+                    chessCaption.innerText = captions[0];
+                    const interval = setInterval(() => {
+                        index++;
+                        if (index < messages.length) {
+                            chessText.innerText = messages[index];
+                            chessCaption.innerText = captions[index];
+                        }
+                    }, 1200);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else if (eventType === 'surprise') {
                     surpriseLoader.style.display = 'flex';
                     const surpriseText = document.getElementById('surprise-text');
                     const surpriseCaption = document.getElementById('surprise-caption');
                     const progressBar = document.getElementById('surprise-progress-bar');
-                    const messages = [
-                        'UNLOCKING THE MYSTERY...',
-                        'PREPARING THE UNEXPECTED...',
-                        'THE SECRET IS ALMOST OUT...',
-                        'YOUR SURPRISE AWAITS!'
-                    ];
-                    const captions = [
-                        'EXPECT THE UNEXPECTED',
-                        'A NEW CHALLENGE IS COMING',
-                        'STAY CURIOUS',
-                        'LET THE MYSTERY BEGIN'
-                    ];
+                    const messages = ['UNLOCKING THE MYSTERY...', 'PREPARING THE UNEXPECTED...', 'THE SECRET IS ALMOST OUT...', 'YOUR SURPRISE AWAITS!'];
+                    const captions = ['EXPECT THE UNEXPECTED', 'A NEW CHALLENGE IS COMING', 'STAY CURIOUS', 'LET THE MYSTERY BEGIN'];
                     progressBar.style.animation = 'none';
                     void progressBar.offsetWidth;
                     progressBar.style.animation = 'surpriseProgress 4.5s linear forwards';
@@ -1361,31 +1352,20 @@
                             surpriseCaption.innerText = captions[index];
                         }
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
 
                 } else {
                     binaryLoader.style.display = 'flex';
                     generateBinary();
                     const binaryText = document.getElementById('binary-text');
-                    const messages = [
-                        'Initializing...',
-                        'Bypassing Firewall...',
-                        'Accessing Data...',
-                        'Redirecting...'
-                    ];
+                    const messages = ['Initializing...', 'Bypassing Firewall...', 'Accessing Data...', 'Redirecting...'];
                     let index = 0;
                     binaryText.innerText = messages[0];
                     const interval = setInterval(() => {
                         index++;
                         if (index < messages.length) binaryText.innerText = messages[index];
                     }, 1200);
-                    redirectTimeout = setTimeout(() => {
-                        clearInterval(interval);
-                        window.location.href = targetUrl;
-                    }, 5000);
+                    redirectTimeout = setTimeout(() => { clearInterval(interval); window.location.href = targetUrl; }, 5000);
                 }
             });
         });
