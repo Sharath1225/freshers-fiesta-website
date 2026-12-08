@@ -556,31 +556,80 @@
                 type: "Individual",
                 rules: `
                     <h3>Round 1: Automatic-Timer Speed Typing Challenge</h3>
+                    <h3>Event Format</h3>
                     <ul>
-                        <li>A paragraph will be displayed on each participant's assigned computer screen.</li>
-                        <li>Participants must read the displayed paragraph and type it into the designated typing area.</li>
-                        <li>The timer will start automatically as soon as the participant begins typing the first character. No manual start button is required.</li>
-                        <li>The timer will stop automatically as soon as the participant finishes typing the complete paragraph.</li>
-                        <li>Participants should type the paragraph exactly as shown, including spelling, punctuation, spaces, and capitalization.</li>
-                        <li>Participants must not copy and paste the paragraph, use text prediction or automation tools, or receive help from anyone.</li>
-                        <li>Do not refresh the page, switch tabs, open other websites, or use mobile phones or smartwatches during the test.</li>
-                        <li>If a technical issue occurs, stop and inform the coordinator immediately. Do not restart or alter the test without permission.</li>
+                        <li>Two rounds: <strong>Round 1</strong> (Visible Typing — qualifying) and <strong>Round 2</strong> (Blind Typing — final).</li>
+                        <li>Both rounds use a <strong>fixed paragraph, identical for all participants</strong>.</li>
+                        <li>Tests run offline inside a locked exam browser.</li>
                     </ul>
-                    <h3>Scoring Criteria</h3>
+                    
+                    <h3>Round 1: Visible Typing (Qualifying)</h3>
                     <ul>
-                        <li><strong>Completion time:</strong> The recorded time from the first typed character until the complete paragraph is entered.</li>
-                        <li><strong>Accuracy:</strong> Spelling errors, missing or extra words, and punctuation or capitalization mistakes may affect the result.</li>
-                        <li>The winner will be selected based on the fastest valid completion time, with accuracy taken into account.</li>
-                        <li>If participants have the same completion time, the participant with fewer typing errors will rank higher.</li>
+                        <li>Paragraph is displayed. Type it exactly as shown — spelling, punctuation, spaces, and capitalization.</li>
+                        <li><strong>Timer starts on the first character and stops automatically at the last character.</strong></li>
+                        <li>Live <strong>Time, Net WPM, Accuracy, and Progress</strong> are shown. Correct letters turn green, wrong letters turn red.</li>
+                        <li><strong>Backspace</strong> may be used to correct mistakes.</li>
+                        <li>Result card shows: Time Taken, Net WPM, Gross WPM, Accuracy, Mistakes, Characters.</li>
                     </ul>
-                    <h3>General Rules & Guidelines</h3>
+                    
+                    <h3>Round 2: Blind Typing (Final)</h3>
                     <ul>
-                        <li>This is an individual event; each participant must complete the test independently.</li>
-                        <li>Participants must use only the computer assigned by the organizers.</li>
-                        <li>Each participant will receive one official attempt unless the coordinator announces otherwise.</li>
-                        <li>Participants must not interfere with another participant's computer or test.</li>
-                        <li>Any attempt to cheat or violate the rules may lead to disqualification.</li>
-                        <li>The coordinator's decision regarding technical issues, timing, accuracy, and results will be final.</li>
+                        <li>Paragraph is displayed, but <strong>typed characters are not visible</strong> — only the cursor position advances.</li>
+                        <li><strong>No timer, WPM, or accuracy is shown during the test.</strong> All stats appear only after completion.</li>
+                        <li>The input block <strong>briefly highlights</strong> on each keystroke as confirmation.</li>
+                        <li><strong>Timer starts on the first character and stops automatically at the last character.</strong></li>
+                        <li><strong>Backspace</strong> corrects the last keystroke. Test is <strong>locked after completion</strong> — no restart.</li>
+                    </ul>
+                    
+                    <h3>Scoring & Ranking</h3>
+                    <ul>
+                        <li><strong>Net WPM</strong> = (Correct characters ÷ 5) ÷ minutes · <strong>Accuracy</strong> = Correct keystrokes ÷ total keystrokes × 100.</li>
+                        <li><strong>Round 1</strong> is for qualification only. <strong>Round 2</strong> decides winners.</li>
+                        <li>Ranking: <strong>Highest Net WPM</strong> → higher Accuracy → fewer Mistakes → sudden-death tiebreaker.</li>
+                        <li>A participant <strong>must complete the full paragraph</strong> for a valid score. Incomplete attempts rank below all completed ones.</li>
+                    </ul>
+                    
+                    <h3>Participant Conduct — Do's</h3>
+                    <ul>
+                        <li>Use only the <strong>assigned computer and keyboard</strong>.</li>
+                        <li>Use <strong>Backspace</strong> freely to correct mistakes.</li>
+                        <li>Raise your hand <strong>immediately</strong> for any technical issue — do not restart on your own.</li>
+                        <li>Wait for the invigilator to confirm your result before leaving.</li>
+                        <li>Maintain silence. Do not look at another participant's screen.</li>
+                    </ul>
+                    
+                    <h3>Prohibited Actions — Instant Disqualification</h3>
+                    <ul>
+                        <li>Copying / pasting (<code>Ctrl+C</code> / <code>Ctrl+V</code>) — paste is blocked by the page.</li>
+                        <li>Using text prediction, autocorrect, macros, or voice-to-text.</li>
+                        <li>Using an external keyboard, USB device, mobile phone, or smartwatch.</li>
+                        <li>Refreshing the page, switching tabs, or closing the exam browser.</li>
+                        <li>Attempting to open the <strong>coordinator panel (<code>Ctrl + Shift + K</code>)</strong> without authorization.</li>
+                        <li>Screenshots, photos, or screen recording of the exam.</li>
+                        <li>Communicating with or receiving help from anyone.</li>
+                        <li>Interfering with another participant's computer or test.</li>
+                    </ul>
+                    
+                    <h3>Coordinator Verification</h3>
+                    <ul>
+                        <li>Hidden panel at <strong><code>Ctrl + Shift + K</code></strong>, password-protected.</li>
+                        <li>Shows the <strong>exact text the participant typed</strong> — correct letters in white, wrong letters in <strong>red</strong>, untyped text in dim grey.</li>
+                        <li>Used only by the coordinator to verify accuracy and resolve disputes. Does not affect the participant's score.</li>
+                    </ul>
+                    
+                    <h3>Technical Issues</h3>
+                    <ul>
+                        <li>Before the first keystroke → restart with full time is allowed.</li>
+                        <li>During the test → coordinator records the partial result and decides on a re-run.</li>
+                        <li>If the participant <strong>refreshes or closes the browser</strong> → <strong>no re-run</strong>.</li>
+                        <li>The <strong>Chief Invigilator's decision is final</strong>.</li>
+                    </ul>
+                    
+                    <h3>General</h3>
+                    <ul>
+                        <li>Individual event — one official attempt per round, no restarts.</li>
+                        <li>Any cheating attempt leads to <strong>disqualification</strong>.</li>
+                        <li>The coordinator's decision on timing, accuracy, and results is <strong>final</strong>.</li>
                     </ul>
                 `
             },
